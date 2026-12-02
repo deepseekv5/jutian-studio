@@ -1444,3 +1444,78 @@ html[data-skin="paper"] .entry-links .tlink::after {
   transform: translateX(-130%); transition: transform .8s var(--ease-spring);
 }
 html[data-skin="paper"] .entry-links .tlink:hover::after { transform: translateX(130%); }
+
+/* ============================================================
+   小说页进一步 Apple 化
+   ============================================================ */
+
+/* --- 小说页导航更精致 --- */
+html[data-skin="paper"] .nav {
+  background: color-mix(in srgb, var(--bg) 68%, transparent);
+  -webkit-backdrop-filter: saturate(180%) blur(24px);
+  backdrop-filter: saturate(180%) blur(24px);
+}
+
+/* --- 小说页 hero 背景 --- */
+html[data-skin="paper"] .hero {
+  background:
+    radial-gradient(ellipse 55% 65% at 50% -8%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 72%),
+    radial-gradient(ellipse 45% 55% at 82% 22%, color-mix(in srgb, var(--accent-2) 10%, transparent), transparent 72%);
+}
+
+/* --- 小说页卡片 --- */
+html[data-skin="paper"] .entry {
+  border: 1px solid var(--line); border-radius: 22px;
+  padding: 28px 32px; background: var(--card);
+  margin-bottom: 16px; transition: transform .5s var(--ease-spring), box-shadow .5s var(--ease), border-color .4s;
+}
+html[data-skin="paper"] .entry:hover {
+  transform: translateY(-4px); box-shadow: var(--shadow-2); border-color: var(--line-2);
+}
+html[data-skin="paper"] .entry:last-child { border-bottom: 1px solid var(--line); }
+
+/* --- 小说页密码门更精致 --- */
+html[data-skin="paper"] .lock input {
+  border-radius: 16px; border: 1px solid var(--line-2);
+  background: var(--card); padding: 16px 18px;
+  transition: border-color .35s var(--ease), box-shadow .35s var(--ease);
+}
+html[data-skin="paper"] .lock input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+html[data-skin="paper"] .lock button {
+  height: 48px; border-radius: 980px; font-size: 14px; letter-spacing: .18em;
+  transition: transform .35s var(--ease-spring), background .35s, box-shadow .35s;
+}
+html[data-skin="paper"] .lock button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px color-mix(in srgb, var(--accent) 32%, transparent);
+}
+
+/* --- 小说页标签更精致 --- */
+html[data-skin="paper"] .entry-state {
+  font-family: var(--mono); font-size: 10px; letter-spacing: .14em;
+  padding: 5px 12px; border-radius: 980px;
+}
+
+/* --- 小说页目录更精致 --- */
+html[data-skin="paper"] .toc {
+  border: 1px solid var(--line); border-radius: 22px;
+  padding: 24px 28px; background: var(--card);
+  box-shadow: var(--shadow-1);
+}
+
+/* --- 小说页正文更精致 --- */
+html[data-skin="paper"] .prose {
+  padding: 24px 0;
+}
+html[data-skin="paper"] .prose p {
+  letter-spacing: -.002em;
+}
+html[data-skin="paper"] .prose p:first-of-type::first-letter {
+  font-family: var(--display); font-size: 3.2em; float: left;
+  line-height: .88; padding: 8px 12px 0 0; font-weight: 700;
+  background: linear-gradient(180deg, var(--accent), var(--accent-2));
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+}
