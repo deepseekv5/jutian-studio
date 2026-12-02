@@ -1307,3 +1307,75 @@ html[data-skin="paper"] .entry-links .tlink:hover {
 .foot-brand .s {
   font-family: var(--mono); letter-spacing: .18em;
 }
+
+/* ============================================================
+   卡片入场动画 + 移动端 Hero
+   ============================================================ */
+
+/* --- 卡片入场动画 --- */
+.cards .card { opacity: 0; transform: translateY(36px) scale(.97); }
+.cards .card.in {
+  opacity: 1; transform: none;
+  transition: opacity .85s var(--ease-spring), transform .85s var(--ease-spring), box-shadow .6s var(--ease), background .45s, border-color .45s;
+}
+.cards .card:nth-child(1).in { transition-delay: 0s; }
+.cards .card:nth-child(2).in { transition-delay: .12s; }
+.cards .card:nth-child(3).in { transition-delay: .24s; }
+.cards .card:nth-child(4).in { transition-delay: .36s; }
+
+/* --- 数据栏入场 --- */
+.stat { opacity: 0; transform: translateY(28px); }
+.stat.in {
+  opacity: 1; transform: none;
+  transition: opacity .8s var(--ease-spring), transform .8s var(--ease-spring), background .4s, border-color .4s;
+}
+.stat:nth-child(1).in { transition-delay: 0s; }
+.stat:nth-child(2).in { transition-delay: .1s; }
+.stat:nth-child(3).in { transition-delay: .2s; }
+.stat:nth-child(4).in { transition-delay: .3s; }
+
+/* --- 移动端 Hero 优化 --- */
+@media (max-width: 560px) {
+  .hero {
+    min-height: 100svh; padding: 108px 0 56px;
+    justify-content: center;
+  }
+  .hero-content { width: calc(100% - 32px); }
+  .hero-eyebrow { font-size: 11px; padding: 6px 14px; }
+  h1 { font-size: clamp(38px, 12vw, 58px); letter-spacing: -.032em; }
+  .hero-sub { font-size: 16px; line-height: 1.55; }
+  .hero-actions { flex-direction: column; width: 100%; }
+  .hero-actions .btn { width: 100%; min-height: 52px; }
+  .hero-bg::before { filter: blur(38px) saturate(132%); }
+}
+
+/* --- 移动端数据栏 --- */
+@media (max-width: 560px) {
+  .stats { gap: 12px; }
+  .stat { padding: 26px 14px; border-radius: 22px; }
+  .stat-num { font-size: clamp(36px, 10vw, 56px); }
+  .stat-label { font-size: 12px; margin-top: 10px; }
+}
+
+/* --- 移动端卡片 --- */
+@media (max-width: 560px) {
+  .card { padding: 22px 20px 24px; border-radius: 22px; }
+  .card-thumb { height: 128px; border-radius: 16px; }
+  .card h3 { font-size: 21px; }
+  .card .claim { font-size: 15.5px; }
+  .card p { font-size: 14px; }
+}
+
+/* --- 移动端引言 --- */
+@media (max-width: 560px) {
+  .quote blockquote { font-size: clamp(24px, 7vw, 36px); }
+  .quote blockquote::before { font-size: 64px; margin-bottom: -16px; }
+}
+
+/* --- 移动端 CTA --- */
+@media (max-width: 560px) {
+  .cta h2 { font-size: clamp(32px, 9vw, 52px); }
+  .cta p { font-size: 17px; }
+  .cta .hero-actions { flex-direction: column; width: 100%; }
+  .cta .hero-actions .btn { width: 100%; }
+}
