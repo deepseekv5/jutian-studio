@@ -1,5 +1,6 @@
 /* ============================================================
-   交互：时钟 / 主题 / 风格 / 菜单 / 导航高亮 / 滚动头
+   Fluxion 风 · 交互
+   渐入 / 时钟 / 主题 / 风格 / 菜单 / 标签页 / 导航高亮
    ============================================================ */
 (function () {
   'use strict';
@@ -8,18 +9,16 @@
   var THEME_KEY = 'jt-theme';
   var MODE_KEY = 'jt-mode';
 
-  /* ---------- 主题 ---------- */
+  /* ---------- 主题（fluxion 默认黑，可切亮） ---------- */
   var saved = null;
   try { saved = localStorage.getItem(THEME_KEY); } catch (e) {}
   if (saved) root.dataset.theme = saved;
 
   var themeBtn = document.getElementById('themeBtn');
   if (themeBtn) themeBtn.addEventListener('click', function () {
-    var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    var next = root.dataset.theme === 'light' ? 'dark' : 'light';
     root.dataset.theme = next;
     try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
-    var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', next === 'dark' ? '#121211' : '#ECE9E2');
   });
 
   /* ---------- 时钟 ---------- */
@@ -30,37 +29,36 @@
     var p = function (n) { return n < 10 ? '0' + n : String(n); };
     clock.textContent = p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds());
   }
-  tickClock();
-  setInterval(tickClock, 1000);
+  if (clock) { tickClock(); setInterval(tickClock, 1000); }
 
   /* ---------- 风格切换（文案） ---------- */
   var MODES = {
     neko: {
-      title: '把复杂的系统，做成<em>顺手的</em>工具*',
+      title: '让每间工作室<em>喵</em>，都不再孤军奋战。',
       foot: '本站纯静态 · 没有统计 · 安心浏览喵'
     },
     funny: {
-      title: '把复杂的系统，做成<em>能跑的</em>丑东西*',
+      title: '让每间工作室，<em>都不再孤军奋战</em>（大概）。',
       foot: '本站纯静态 · 没有追踪 · 连我自己都不知道有多少人看过'
     },
     terminal: {
-      title: 'jutian@studio:~$ make <em>it</em> work*',
+      title: 'fluxion@studio:~$ <em>evolve</em> --together',
       foot: '-- end of file --'
     },
     paper: {
-      title: '把复杂的系统，做成<em>趁手的</em>工具*',
+      title: '让每间工作室，都不再孤军奋战。',
       foot: '本报为纯静态页面 · 无广告 · 无追踪'
     },
     blueprint: {
-      title: '把复杂的系统，做成<em>可交付的</em>工具*',
-      foot: 'DRAFT · 尺寸与参数可能变更'
+      title: 'ALLIANCE SPEC / REV. <em>1.2</em>',
+      foot: 'DRAFT · 参数可能变更'
     },
     note: {
-      title: '把复杂的系统，做成<em>想天天用的</em>工具*',
+      title: '让每间工作室，<em>都不再孤军奋战</em>。',
       foot: '写完啦，谢谢看到这里'
     },
     pixel: {
-      title: 'MAKE IT USEFUL<em>.</em> PRESS START',
+      title: 'EVOLVE TOGETHER<em>.</em> PRESS START',
       foot: 'INSERT COIN TO CONTINUE'
     }
   };
@@ -101,17 +99,53 @@
     });
   }
 
-  /* ---------- 头部滚动态 ---------- */
-  var head = document.querySelector('.head');
+  /* ---------- Tabs ---------- */
+  [].slice.call(document.querySelectorAll('.tabs')).forEach(function (tabs) {
+    var btns = [].slice.call(tabs.querySelectorAll('button'));
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        btns.forEach(function (x) { x.setAttribute('aria-selected', 'false'); });
+        b.setAttribute('aria-selected', 'true');
+        var id = b.getAttribute('data-tab');
+        [].slice.call(tabs.parentNode.querySelectorAll('.tab-panel')).forEach(function (p) {
+          p.classList.toggle('on', p.id === id);
+        });
+      });
+    });
+  });
+
+  /* ---------- Motion 渐入 ---------- */
+  var motion = [].slice.call(document.querySelectorAll('.motion-pending'));
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          en.target.classList.add('motion-in');
+          en.target.classList.remove('motion-pending');
+          io.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -6% 0px' });
+    motion.forEach(function (el, i) {
+      el.style.transitionDelay = (i % 6) * 60 + 'ms';
+      io.observe(el);
+    });
+  } else {
+    motion.forEach(function (el) { el.classList.add('motion-in'); el.classList.remove('motion-pending'); });
+  }
+
+  /* ---------- 导航高亮 ---------- */
+  var links = [].slice.call(document.querySelectorAll('.nav-pill a[href^="#"]'));
   function onScroll() {
-    if (head) head.classList.toggle('scrolled', window.scrollY > 12);
-    var links = [].slice.call(document.querySelectorAll('.nav a[href^="#"]'));
-    var pos = window.scrollY + 130, cur = -1;
+    var pos = window.scrollY + 140, cur = -1;
     links.forEach(function (a, i) {
       var sec = document.querySelector(a.getAttribute('href'));
       if (sec && sec.offsetTop <= pos) cur = i;
     });
-    links.forEach(function (a, i) { a.classList.toggle('cur', i === cur); });
+    links.forEach(function (a, i) {
+      if (i === cur) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
+    });
   }
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
