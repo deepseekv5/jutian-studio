@@ -1,6 +1,6 @@
 /* ============================================================
-   Fluxion 风 · 交互
-   渐入 / 时钟 / 主题 / 风格 / 菜单 / 标签页 / 导航高亮
+   Apple Design · 交互
+   主题 / 风格 / 菜单 / 滚动渐入 / 导航高亮 / 时钟
    ============================================================ */
 (function () {
   'use strict';
@@ -10,7 +10,7 @@
   var THEME_KEY = 'jt-theme';
   var MODE_KEY = 'jt-mode';
 
-  /* ---------- 主题（fluxion 默认黑，可切亮） ---------- */
+  /* ---------- 主题 ---------- */
   var saved = null;
   try { saved = localStorage.getItem(THEME_KEY); } catch (e) {}
   if (saved) root.dataset.theme = saved;
@@ -20,6 +20,8 @@
     var next = root.dataset.theme === 'light' ? 'dark' : 'light';
     root.dataset.theme = next;
     try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', next === 'light' ? '#fbfbfd' : '#000000');
   });
 
   /* ---------- 时钟 ---------- */
@@ -35,31 +37,38 @@
   /* ---------- 风格切换（文案） ---------- */
   var MODES = {
     neko: {
-      title: '让每间工作室<em>喵</em>，都不再孤军奋战。',
+      title: '让每间工作室<em class="grad">喵</em>，都不再孤军奋战。',
+      sub: '独立创造，一起进化喵。',
       foot: '本站纯静态 · 没有统计 · 安心浏览喵'
     },
     funny: {
-      title: '让每间工作室，<em>都不再孤军奋战</em>（大概）。',
+      title: '让每间工作室，<em class="grad">都不再孤军奋战</em>（大概）。',
+      sub: '独立创造，一起进化。可能吧。',
       foot: '本站纯静态 · 没有追踪 · 连我自己都不知道有多少人看过'
     },
     terminal: {
-      title: 'fluxion@studio:~$ <em>evolve</em> --together',
+      title: 'fluxion@studio:~$ <em class="grad">evolve</em> --together',
+      sub: '$ make something useful',
       foot: '-- end of file --'
     },
     paper: {
       title: '让每间工作室，都不再孤军奋战。',
+      sub: '独立创造，共同治理。',
       foot: '本报为纯静态页面 · 无广告 · 无追踪'
     },
     blueprint: {
-      title: 'ALLIANCE SPEC / REV. <em>1.2</em>',
+      title: 'ALLIANCE SPEC / <em class="grad">REV. 1.2</em>',
+      sub: '技术参数与交付状态，见下。',
       foot: 'DRAFT · 参数可能变更'
     },
     note: {
-      title: '让每间工作室，<em>都不再孤军奋战</em>。',
+      title: '让每间工作室，<em class="grad">都不再孤军奋战</em>。',
+      sub: '独立创造，一起进化。写在小本子上。',
       foot: '写完啦，谢谢看到这里'
     },
     pixel: {
-      title: 'EVOLVE TOGETHER<em>.</em> PRESS START',
+      title: 'EVOLVE TOGETHER<em class="grad">.</em> PRESS START',
+      sub: 'PLAYER 1 READY. INSERT COIN.',
       foot: 'INSERT COIN TO CONTINUE'
     }
   };
@@ -86,77 +95,45 @@
 
   /* ---------- 菜单 ---------- */
   var menuBtn = document.getElementById('menuBtn');
-  var nav = document.getElementById('navLinks');
-  if (menuBtn && nav) {
+  var navLinks = document.getElementById('navLinks');
+  if (menuBtn && navLinks) {
     menuBtn.addEventListener('click', function () {
-      var open = nav.classList.toggle('open');
+      var open = navLinks.classList.toggle('open');
       menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
-    nav.addEventListener('click', function (e) {
+    navLinks.addEventListener('click', function (e) {
       if (e.target.tagName === 'A') {
-        nav.classList.remove('open');
+        navLinks.classList.remove('open');
         menuBtn.setAttribute('aria-expanded', 'false');
       }
     });
   }
 
-  /* ---------- Tabs ---------- */
-  [].slice.call(document.querySelectorAll('.tabs')).forEach(function (tabs) {
-    var btns = [].slice.call(tabs.querySelectorAll('button'));
-    btns.forEach(function (b) {
-      b.addEventListener('click', function () {
-        btns.forEach(function (x) { x.setAttribute('aria-selected', 'false'); });
-        b.setAttribute('aria-selected', 'true');
-        var id = b.getAttribute('data-tab');
-        [].slice.call(tabs.parentNode.querySelectorAll('.tab-panel')).forEach(function (p) {
-          p.classList.toggle('on', p.id === id);
-        });
-      });
-    });
-  });
-
-  /* ---------- Motion 渐入 ---------- */
-  var motion = [].slice.call(document.querySelectorAll('.motion-pending'));
+  /* ---------- 滚动渐入 ---------- */
+  var reveals = [].slice.call(document.querySelectorAll('.reveal'));
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         if (en.isIntersecting) {
-          en.target.classList.add('motion-in');
-          en.target.classList.remove('motion-pending');
+          en.target.classList.add('in');
           io.unobserve(en.target);
         }
       });
-    }, { threshold: 0.15, rootMargin: '0px 0px -6% 0px' });
-    motion.forEach(function (el, i) {
-      el.style.transitionDelay = (i % 6) * 60 + 'ms';
-      io.observe(el);
-    });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    reveals.forEach(function (el) { io.observe(el); });
   } else {
-    motion.forEach(function (el) { el.classList.add('motion-in'); el.classList.remove('motion-pending'); });
+    reveals.forEach(function (el) { el.classList.add('in'); });
   }
-
-  /* ---------- 滚动进度条 ---------- */
-  var prog = document.getElementById('scrollProgress');
-  function onProgress() {
-    if (!prog) return;
-    var h = document.documentElement.scrollHeight - window.innerHeight;
-    prog.style.transform = 'scaleX(' + (h > 0 ? window.scrollY / h : 0) + ')';
-  }
-  window.addEventListener('scroll', onProgress, { passive: true });
-  onProgress();
 
   /* ---------- 导航高亮 ---------- */
-  var links = [].slice.call(document.querySelectorAll('.nav-pill a[href^="#"]'));
+  var links = [].slice.call(document.querySelectorAll('.nav-links a[href^="#"]'));
   function onScroll() {
-    var pos = window.scrollY + 140, cur = -1;
+    var pos = window.scrollY + 120, cur = -1;
     links.forEach(function (a, i) {
       var sec = document.querySelector(a.getAttribute('href'));
       if (sec && sec.offsetTop <= pos) cur = i;
     });
-    links.forEach(function (a, i) {
-      if (i === cur) a.setAttribute('aria-current', 'true');
-      else a.removeAttribute('aria-current');
-    });
+    links.forEach(function (a, i) { a.classList.toggle('cur', i === cur); });
   }
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
