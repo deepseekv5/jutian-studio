@@ -4,24 +4,24 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>巨天工作室 — 把复杂的系统做成顺手的工具</title>
-<meta name="description" content="巨天工作室（JUTIAN STUDIO）是一间独立技术工作室，做 macOS 桌面工具、浏览器自动化增强、3D 网页运行器，以及桌面 AI 智能体巨天 Agent。全部项目源码开源在 GitHub。" />
-<meta name="theme-color" content="#ffffff" />
+<meta name="description" content="巨天工作室（JUTIAN STUDIO）是一间独立技术工作室。做 macOS 桌面工具、浏览器自动化、3D 网页运行器，以及桌面 AI 智能体巨天 Agent。全部项目开源。" />
+<meta name="theme-color" content="#ECE9E2" />
 <meta name="robots" content="index, follow, max-image-preview:large" />
 <meta name="google-site-verification" content="0QuN1OhIfbTyOqvgfSHFW5g3BDeg6sVZmkN8u-fIl1M" />
 <link rel="canonical" href="https://deepseekv5.github.io/jutian-studio/" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://deepseekv5.github.io/jutian-studio/" />
 <meta property="og:title" content="巨天工作室 — 把复杂的系统做成顺手的工具" />
-<meta property="og:description" content="一间独立技术工作室。桌面工具、浏览器自动化、3D 网页运行器，以及桌面 AI 智能体巨天 Agent。" />
+<meta property="og:description" content="一间独立技术工作室。桌面工具、浏览器自动化、3D 网页运行器与桌面 AI 智能体，全部开源。" />
 <meta property="og:image" content="https://deepseekv5.github.io/jutian-studio/assets/og.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:site_name" content="巨天工作室" />
 <meta property="og:locale" content="zh_CN" />
 <meta name="twitter:card" content="summary_large_image" />
-<link rel="preload" href="assets/css/style.css" as="style" />
+<link rel="preload" href="assets/fonts/dm-var.ttf" as="font" type="font/ttf" crossorigin />
 <link rel="stylesheet" href="assets/css/style.css" />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23a8452c'/%3E%3Cpath d='M11 9h11v3h-8v8h8v3h-11z' fill='white'/%3E%3C/svg%3E" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ECE9E2'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%236E9A12'/%3E%3C/svg%3E" />
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -38,302 +38,340 @@
 </head>
 <body>
 
-<header class="nav">
-  <div class="wrap nav-inner">
-    <a class="brand" href="#top">
-      <span class="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M6 6h12M6 12h12M6 18h8"/></svg>
-      </span>
-      <span class="brand-text"><b>巨天工作室</b><span>JUTIAN STUDIO</span></span>
-    </a>
-    <nav class="nav-links" id="navLinks">
-      <a href="#projects" class="on">项目</a>
-      <a href="#how">工作方式</a>
-      <a href="#stack">技术</a>
-      <a href="#log">更新记录</a>
-      <a href="#faq">常见问题</a>
-    </nav>
-    <div class="nav-tools">
-      <a class="tools-link" href="https://github.com/deepseekv5" target="_blank" rel="noopener">GITHUB</a>
-      <select class="mode-select" id="modeSelect" aria-label="界面风格">
-        <option value="normal">正常</option>
-        <option value="neko">猫娘</option>
-        <option value="funny">搞笑</option>
-        <option value="terminal">终端</option>
-        <option value="paper">报纸</option>
-        <option value="blueprint">蓝图</option>
-        <option value="note">手账</option>
-        <option value="pixel">像素</option>
-      </select>
-      <button class="theme-btn" id="themeBtn" type="button" aria-label="切换深浅主题">
-        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M5.2 18.8l1.4-1.4M17.4 6.6l1.4-1.4" stroke-linecap="round"/></svg>
-        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M20.5 13.2A8.6 8.6 0 1 1 10.8 3.5a7 7 0 0 0 9.7 9.7z"/></svg>
-      </button>
-      <button class="burger" id="burger" type="button" aria-label="菜单"><i></i></button>
-    </div>
+<header class="head">
+  <a class="wordmark" href="#top"><b>巨天工作室</b><span>JUTIAN STUDIO</span></a>
+  <nav class="nav" id="navLinks">
+    <a href="#products">项目</a>
+    <a href="#how">工作方式</a>
+    <a href="#about">关于</a>
+    <a href="#faq">常见问题</a>
+    <a href="#contact">联系</a>
+  </nav>
+  <div class="head-right">
+    <div class="clock"><span class="pulse"></span><span id="clock">--:--:--</span></div>
+    <select class="mode-select" id="modeSelect" aria-label="界面风格">
+      <option value="normal">正常</option>
+      <option value="neko">猫娘</option>
+      <option value="funny">搞笑</option>
+      <option value="terminal">终端</option>
+      <option value="paper">报纸</option>
+      <option value="blueprint">蓝图</option>
+      <option value="note">手账</option>
+      <option value="pixel">像素</option>
+    </select>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="切换深浅主题">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M5.2 18.8l1.4-1.4M17.4 6.6l1.4-1.4" stroke-linecap="round"/></svg>
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M20.5 13.2A8.6 8.6 0 1 1 10.8 3.5a7 7 0 0 0 9.7 9.7z"/></svg>
+    </button>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="菜单" aria-expanded="false"><i></i><i></i></button>
   </div>
 </header>
 
-<main>
+<main id="top">
 
-  <!-- ============ HERO ============ -->
-  <section class="hero" id="top">
-    <div class="hero-bg" aria-hidden="true"></div>
-    <div class="wrap">
-      <span class="eyebrow reveal">独立技术工作室 · 成立于 2026</span>
-      <h1 class="reveal" data-v="title">巨天工作室</h1>
-      <p class="hero-sub reveal" data-v="lede">把原本需要折腾半小时的麻烦事，压成一次双击、一条命令、一个链接。</p>
-      <div class="hero-cta reveal">
-        <a class="btn btn-primary btn-lg" href="#projects">看看我们做的东西</a>
-        <a class="btn btn-ghost btn-lg" href="https://github.com/deepseekv5" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.55v-1.94c-3.2.7-3.88-1.54-3.88-1.54-.52-1.34-1.28-1.7-1.28-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .3.2.66.8.55A11.5 11.5 0 0 0 23.5 12A11.5 11.5 0 0 0 12 .5z"/></svg>
-          GitHub
-        </a>
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="field" aria-hidden="true"></div>
+    <div class="wrap hero-in">
+      <div class="hero-meta">
+        <p><span>Studio</span>JUTIAN STUDIO</p>
+        <p><span>Since</span>2026.08</p>
+        <p><span>Fields</span>桌面工具 / 网页图形 / 自动化</p>
+        <p><span>Repos</span>3 个开源项目</p>
       </div>
-      <dl class="hero-meta reveal">
-        <div><dt>Founded</dt><dd>2026 年 8 月</dd></div>
-        <div><dt>Fields</dt><dd>桌面工具 / 网页图形 / 自动化</dd></div>
-        <div><dt>Status</dt><dd>开源运作中</dd></div>
-        <div><dt>Repos</dt><dd>3 个公开仓库</dd></div>
-      </dl>
-    </div>
-  </section>
 
-  <!-- ============ 1024 程序员节 ============ -->
-  <section class="section tight" id="fest" hidden>
-    <div class="wrap">
-      <div class="fest reveal">
-        <div class="fest-left">
-          <span class="fest-num">1024</span>
-          <span class="fest-label">PROGRAMMERS' DAY</span>
-        </div>
-        <div class="fest-mid">
-          <p class="fest-title">2<sup>10</sup> = 10000000000<sub>2</sub></p>
-          <p class="fest-desc">十个比特，一个世界。节日快乐，写代码的人。</p>
-          <p class="fest-cd" id="festCd">正在计算…</p>
-        </div>
-        <div class="fest-keys" aria-hidden="true">
-          <span class="key">1</span><span class="key">0</span><span class="key">2</span><span class="key">4</span>
-        </div>
+      <h1 class="h1" data-v="title">把复杂的系统，做成<em>顺手的</em>工具<span class="dot">。</span></h1>
+
+      <div class="hero-foot">
+        <p class="lead">我们不做平台，也不追风口。只做一件事：把原本要折腾半小时的麻烦事，压成一次双击、一条命令、一个链接。所有代码开源在 GitHub。</p>
+        <p class="motto">Make something useful.<br />Studio &amp; products, since 2026.</p>
+        <a class="cue" href="#products" aria-label="翻开目录"><i>↓</i></a>
       </div>
     </div>
   </section>
 
-  <!-- ============ 数据带 ============ -->
-  <section class="section tight">
+  <!-- ================= 项目 ================= -->
+  <section class="sec" id="products">
     <div class="wrap">
-      <div class="stats-band reveal">
-        <div class="stats-grid">
-          <div><b>3</b><span>开源项目</span></div>
-          <div><b>384</b><span>真实方块贴图</span></div>
-          <div><b>3</b><span>系统平台覆盖</span></div>
-          <div><b>1</b><span>人</span></div>
-        </div>
+      <div class="sec-head">
+        <div class="sec-n"><span>目录</span> / PRODUCTS</div>
+        <h2>四个已发布的项目，和一个正在孵化的产品。</h2>
+        <p class="sub">每个项目都写清楚它能干什么、不能干什么。点开任意一条，往下看细节。</p>
       </div>
+
+      <div class="prod-index">
+        <a href="#p1" data-p="a"><span class="num">№ 01</span><b>KittenN Editor</b><small>编辑器主题 · MIT</small></a>
+        <a href="#p2" data-p="b"><span class="num">№ 02</span><b>Arcadia Base</b><small>3D 网页运行器</small></a>
+        <a href="#p3" data-p="c"><span class="num">№ 03</span><b>WineAppRunner</b><small>macOS 桌面工具</small></a>
+        <a href="#p4" data-p="d"><span class="num">№ 04</span><b>巨天 Agent</b><small>桌面 AI 智能体 · 预览</small></a>
+      </div>
+
+      <!-- ---- 01 ---- -->
+      <article class="prod prod-a" id="p1">
+        <div class="prod-grid">
+          <div class="prod-copy">
+            <div class="prod-n">№ <span>01</span> · Editor Theme · Apache-2.0</div>
+            <h3 class="prod-name">KittenN</h3>
+            <p class="prod-claim">把积木编辑器<br />整套换成深色玻璃。</p>
+            <div class="prod-body">
+              <p>不是油猴插件，而是用 Playwright 驱动本机已有的 Chrome 打开编程猫 KittenN，再注入一整套主题样式。复用真实登录态，跨 macOS / Linux / Windows 行为一致。</p>
+            </div>
+            <ul class="prod-specs">
+              <li><span class="k">外观</span><span class="v">界面外壳、积木工具箱、控制台、变量面板统一深色</span></li>
+              <li><span class="k">按钮</span><span class="v">半透明毛玻璃，悬停上浮、按下收缩</span></li>
+              <li><span class="k">兼容</span><span class="v">原生弹窗与作品封面保持原样，不破坏交互</span></li>
+              <li><span class="k">首次运行</span><span class="v">自动检测 Node、浏览器路径与网络连通性</span></li>
+            </ul>
+            <div class="ctas">
+              <a class="btn" href="https://github.com/deepseekv5/kittenN-cyberpunk-editor" target="_blank" rel="noopener">查看仓库 <i>↗</i></a>
+              <a class="btn btn-line" href="https://github.com/deepseekv5/kittenN-cyberpunk-editor#readme" target="_blank" rel="noopener">安装说明</a>
+            </div>
+          </div>
+
+          <figure class="fig">
+            <div class="mock">
+              <div class="mock-bar"><i></i><i></i><i></i><span>KITTENN — THEME</span></div>
+              <div class="win-body">
+                <div class="win-side">
+                  <div class="k">WORKSPACE</div>
+                  <div class="it on"><b></b>积木工作区</div>
+                  <div class="it"><b style="background:var(--line-2)"></b>代码视图</div>
+                  <div class="it"><b style="background:var(--line-2)"></b>控制台</div>
+                  <div class="k" style="margin-top:8px">MODULES</div>
+                  <div class="it"><b style="background:var(--line-2)"></b>变量</div>
+                  <div class="it"><b style="background:var(--line-2)"></b>列表</div>
+                </div>
+                <div class="win-main">
+                  <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="chip acc">深色玻璃</span><span class="chip">跨平台</span><span class="chip">Playwright</span></div>
+                  <div class="line l"></div><div class="line m"></div><div class="line l"></div><div class="line s"></div>
+                </div>
+              </div>
+            </div>
+            <figcaption><b>图 1</b>编辑器主题注入：左侧工具箱与主工作区统一深色，按钮带玻璃质感。</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <!-- ---- 02 ---- -->
+      <article class="prod prod-b rev" id="p2">
+        <div class="prod-grid">
+          <div class="prod-copy">
+            <div class="prod-n">№ <span>02</span> · 3D Web Runner · Three.js</div>
+            <h3 class="prod-name">Arcadia</h3>
+            <p class="prod-claim">在浏览器里<br />走进别人搭的地图。</p>
+            <div class="prod-body">
+              <p>不用装客户端，输入地图 ID 或拖入导出包，就能以 3D 方式自由漫游 Dao3 / Box3 地图。方块贴图在构建期合成图集，运行时完全离线，不依赖任何外部图床。</p>
+            </div>
+            <ul class="prod-specs">
+              <li><span class="k">方块</span><span class="v">384 种，使用真实贴图，构建期合成图集</span></li>
+              <li><span class="k">流体</span><span class="v">13 种，同流体内部面自动剔除</span></li>
+              <li><span class="k">相机</span><span class="v">预览环绕、第一人称、第三人称三套</span></li>
+              <li><span class="k">部署</span><span class="v">Docker 镜像或本地 npm start 自建</span></li>
+            </ul>
+            <div class="ctas">
+              <a class="btn" href="https://github.com/deepseekv5/arcadia-base" target="_blank" rel="noopener">查看仓库 <i>↗</i></a>
+              <a class="btn btn-line" href="https://github.com/deepseekv5/arcadia-base#readme" target="_blank" rel="noopener">本地运行</a>
+            </div>
+          </div>
+
+          <figure class="fig">
+            <div class="mock">
+              <div class="mock-bar"><i></i><i></i><i></i><span>ARCADIA — WEBGL</span></div>
+              <div class="sheet">
+                <div class="sheet-grid">
+                  <div class="sheet-left">
+                    <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="chip acc">384 方块</span><span class="chip">13 流体</span></div>
+                    <div class="row"><span class="n">01</span><span>贴图图集</span><span class="t">ONLINE</span></div>
+                    <div class="row"><span class="n">02</span><span>模型实体</span><span class="t">PARSED</span></div>
+                    <div class="row"><span class="n">03</span><span>相机切换</span><span class="t">3 MODES</span></div>
+                    <div class="row"><span class="n">04</span><span>离线运行</span><span class="t">YES</span></div>
+                  </div>
+                  <div class="sheet-right">
+                    <div class="chip" style="margin-bottom:6px">3D PREVIEW</div>
+                    <div class="line l"></div><div class="line m"></div><div class="line l"></div><div class="line s"></div><div class="line m"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <figcaption><b>图 2</b>网页运行器：左侧资源状态，右侧 3D 预览区，全程离线。</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <!-- ---- 03 ---- -->
+      <article class="prod prod-c" id="p3">
+        <div class="prod-grid">
+          <div class="prod-copy">
+            <div class="prod-n">№ <span>03</span> · macOS Native Tool · Python</div>
+            <h3 class="prod-name">WineApp</h3>
+            <p class="prod-claim">在 Mac 上跑 exe，<br />不装虚拟机。</p>
+            <div class="prod-body">
+              <p>Wine 本身很好用，但它要求你懂命令行、懂 X11、懂环境变量。这个项目把门槛全拆掉：选文件、点运行、看日志，一个图形窗口收好所有细节。</p>
+            </div>
+            <ul class="prod-specs">
+              <li><span class="k">界面</span><span class="v">图形选择 exe，实时输出运行日志</span></li>
+              <li><span class="k">依赖</span><span class="v">内置检测与一键安装引导</span></li>
+              <li><span class="k">打包</span><span class="v">独立 .app，双击即用，不占终端</span></li>
+              <li><span class="k">文档</span><span class="v">常见问题写进 README</span></li>
+            </ul>
+            <div class="ctas">
+              <a class="btn" href="https://github.com/deepseekv5/WineAppRunner" target="_blank" rel="noopener">查看仓库 <i>↗</i></a>
+              <a class="btn btn-line" href="https://appdb.winehq.org" target="_blank" rel="noopener">Wine 兼容数据库</a>
+            </div>
+          </div>
+
+          <figure class="fig">
+            <div class="mock">
+              <div class="mock-bar"><i></i><i></i><i></i><span>WINEAPP — LOG</span></div>
+              <div class="term">
+                <div><span class="p">wineapp</span> <span class="c">$</span> ./run app.exe</div>
+                <div>检测 Wine …… <span class="ok">7.0</span></div>
+                <div>检测 XQuartz …… <span class="ok">2.8.5</span></div>
+                <div><span class="p">wineapp</span> <span class="c">$</span> wine start app.exe</div>
+                <div><span class="ok">✓</span> 进程已启动，日志实时输出</div>
+                <div>0.2s · 1 process · pid 4821</div>
+              </div>
+            </div>
+            <figcaption><b>图 3</b>依赖检测与实时日志：缺什么就直接告诉你怎么装。</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <!-- ---- 04 ---- -->
+      <article class="prod prod-d rev" id="p4">
+        <div class="prod-grid">
+          <div class="prod-copy">
+            <div class="prod-n">№ <span>04</span> · Desktop AI Agent · 预览版</div>
+            <h3 class="prod-name">巨天 Agent</h3>
+            <p class="prod-claim">一个长在你电脑里的<br />智能体。</p>
+            <div class="prod-body">
+              <p>不是又一个聊天框。它能开终端执行命令、读写磁盘文件、打开内置编辑器改代码、把一句话大纲变成整套 PPT，也能听你说话、开口回答。思考程度分五档，由你决定。</p>
+            </div>
+            <ul class="prod-specs">
+              <li><span class="k">能力</span><span class="v">终端 / 文件 / 代码 / PPT / 文档 / 语音</span></li>
+              <li><span class="k">数据</span><span class="v">默认留在本地 SQLite，断网可翻历史</span></li>
+              <li><span class="k">模型</span><span class="v">多模型 API，内建 WebLLM 本地推理通道</span></li>
+              <li><span class="k">平台</span><span class="v">macOS（arm64）/ Windows（x64）</span></li>
+            </ul>
+            <div class="ctas">
+              <a class="btn" href="https://deepseekv5.github.io/jutian-agent/" target="_blank" rel="noopener">产品官网 <i>↗</i></a>
+              <a class="btn btn-line" href="https://github.com/deepseekv5" target="_blank" rel="noopener">关注发布动态</a>
+            </div>
+          </div>
+
+          <figure class="fig">
+            <div class="mock">
+              <div class="mock-bar"><i></i><i></i><i></i><span>AGENT — WORKBENCH</span></div>
+              <div class="win-body">
+                <div class="win-side">
+                  <div class="k">SESSIONS</div>
+                  <div class="it on"><b></b>重构首页</div>
+                  <div class="it"><b style="background:var(--line-2)"></b>周报整理</div>
+                  <div class="it"><b style="background:var(--line-2)"></b>依赖升级</div>
+                  <div class="k" style="margin-top:8px">THINKING</div>
+                  <div class="it"><b style="background:var(--line-2)"></b>关闭</div>
+                  <div class="it"><b style="background:var(--line-2)"></b>低</div>
+                  <div class="it on"><b></b>中</div>
+                </div>
+                <div class="win-main">
+                  <div class="row"><span class="n">1</span><span>你 · 把首页价格表换成新版</span><span class="t">0.2s</span></div>
+                  <div class="row"><span class="n">2</span><span>推理 · 先定位相关片段</span><span class="t">…</span></div>
+                  <div class="row"><span class="n">3</span><span>工具 · edit_file index.html</span><span class="t">已备份</span></div>
+                  <div class="row"><span class="n">4</span><span>完成 · 构建通过</span><span class="t">4 步</span></div>
+                  <div class="chip acc" style="margin-top:4px">危险命令需确认 · 可一键回滚</div>
+                </div>
+              </div>
+            </div>
+            <figcaption><b>图 4</b>一轮工具循环：推理、执行、确认、完成。危险命令会停下来问你。</figcaption>
+          </figure>
+        </div>
+      </article>
     </div>
   </section>
 
-  <!-- ============ 项目 ============ -->
-  <section class="section" id="projects">
+  <!-- ================= 工作方式 ================= -->
+  <section class="sec" id="how">
     <div class="wrap">
-      <div class="sec-head reveal">
-        <h2>三个已经发布的项目</h2>
-        <p>还有一个正在打磨。每个项目都写清楚它能干什么、不能干什么。</p>
+      <div class="sec-head">
+        <div class="sec-n"><span>方法</span> / HOW WE WORK</div>
+        <h2>从一个想法，到一个能用的版本。</h2>
+        <p class="sub">中间只发生这五件事。每一件都是硬性要求，不是口号。</p>
       </div>
-
-      <article class="feature">
-        <div class="feature-text reveal">
-          <span class="eyebrow">Project 01</span>
-          <h3>KittenN Cyberpunk Editor</h3>
-          <p>一键把编程猫 KittenN 积木编辑器整套换成深色玻璃质感。不是油猴插件，而是用 Playwright 驱动本机已有的 Chrome 打开编辑器，再注入一整套主题样式。</p>
-          <p>复用你本机浏览器的真实登录态，跨 macOS / Linux / Windows 行为一致。</p>
-          <ul class="feature-points">
-            <li>界面外壳、积木工具箱、控制台、变量面板统一深色</li>
-            <li>半透明毛玻璃按钮，悬停上浮、按下收缩</li>
-            <li>原生弹窗与作品封面保持原样，不破坏交互</li>
-            <li>首次运行自动检测 Node、浏览器与网络</li>
-          </ul>
-          <p style="margin-top:24px"><a class="card-link" href="https://github.com/deepseekv5/kittenN-cyberpunk-editor" target="_blank" rel="noopener">查看仓库</a></p>
-        </div>
-        <div class="feature-visual reveal">
-          <div class="panel">
-            <div class="panel-bar"><i></i><i></i><i></i><span>KITTENN · THEME</span></div>
-            <div class="panel-body">
-              <div class="panel-row"><span class="panel-chip accent">深色玻璃</span><span class="panel-chip">跨平台</span><span class="panel-chip">Playwright</span></div>
-              <div class="panel-line w85"></div>
-              <div class="panel-line w70"></div>
-              <div class="panel-block">积木工作区</div>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <article class="feature flip">
-        <div class="feature-text reveal">
-          <span class="eyebrow">Project 02</span>
-          <h3>Arcadia Base 网页运行器</h3>
-          <p>不用装客户端，在浏览器里打开地图，直接走进去。输入地图 ID 或拖入导出包，就能以 3D 方式自由漫游 Dao3 / Box3 地图。</p>
-          <p>方块贴图在构建期合成图集，运行时完全离线，不依赖任何外部图床。</p>
-          <ul class="feature-points">
-            <li>384 种方块，使用真实贴图</li>
-            <li>13 种流体，同材质内部面自动剔除</li>
-            <li>预览环绕、第一人称、第三人称三套相机</li>
-            <li>支持 Docker 或本地 npm start 自建</li>
-          </ul>
-          <p style="margin-top:24px"><a class="card-link" href="https://github.com/deepseekv5/arcadia-base" target="_blank" rel="noopener">查看仓库</a></p>
-        </div>
-        <div class="feature-visual reveal">
-          <div class="panel">
-            <div class="panel-bar"><i></i><i></i><i></i><span>ARCADIA · WEBGL</span></div>
-            <div class="panel-body">
-              <div class="panel-row"><span class="panel-chip accent">384 方块</span><span class="panel-chip">13 流体</span><span class="panel-chip">Three.js</span></div>
-              <div class="panel-block">3D 地图预览</div>
-              <div class="panel-line w45"></div>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <article class="feature">
-        <div class="feature-text reveal">
-          <span class="eyebrow">Project 03</span>
-          <h3>WineAppRunner</h3>
-          <p>在 Mac 上跑 Windows 程序，不装虚拟机，不敲命令。选文件、点运行、看日志——Wine 的门槛全被收进一个图形窗口。</p>
-          <p>首次启动自动检查 Wine 与 XQuartz，缺失时给出可直接执行的安装命令。</p>
-          <ul class="feature-points">
-            <li>图形界面选择 exe，实时输出运行日志</li>
-            <li>内置依赖检测与一键安装引导</li>
-            <li>打包为独立 .app，双击即用</li>
-            <li>常见问题写进 README</li>
-          </ul>
-          <p style="margin-top:24px"><a class="card-link" href="https://github.com/deepseekv5/WineAppRunner" target="_blank" rel="noopener">查看仓库</a></p>
-        </div>
-        <div class="feature-visual reveal">
-          <div class="panel">
-            <div class="panel-bar"><i></i><i></i><i></i><span>WINE · macOS</span></div>
-            <div class="panel-body">
-              <div class="panel-row"><span class="panel-chip accent">免虚拟机</span><span class="panel-chip">原生 .app</span><span class="panel-chip">Python</span></div>
-              <div class="panel-line w70"></div>
-              <div class="panel-block">运行日志</div>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <article class="feature flip">
-        <div class="feature-text reveal">
-          <span class="eyebrow">Project 04 · 预览版</span>
-          <h3>巨天 Agent</h3>
-          <p>一个长在你电脑里的智能体，而不是又一个聊天框。它能开终端执行命令、读写磁盘文件、打开内置编辑器改代码、把一句话大纲变成整套 PPT，也能听你说话、开口回答。</p>
-          <p>思考程度分五档，从秒回到深度推理，由你决定。</p>
-          <ul class="feature-points">
-            <li>终端 / 文件 / 代码 / PPT / 文档 / 语音</li>
-            <li>数据默认留在本地 SQLite，断网可翻历史</li>
-            <li>支持多模型 API，内建 WebLLM 本地推理通道</li>
-            <li>macOS 与 Windows，预览版未开放下载</li>
-          </ul>
-          <p style="margin-top:24px"><a class="card-link" href="https://deepseekv5.github.io/jutian-agent/" target="_blank" rel="noopener">前往产品官网</a></p>
-        </div>
-        <div class="feature-visual reveal">
-          <div class="panel">
-            <div class="panel-bar"><i></i><i></i><i></i><span>AGENT · v4.0.0 PREVIEW</span></div>
-            <div class="panel-body">
-              <div class="panel-row"><span class="panel-chip accent">会干活</span><span class="panel-chip">本地优先</span><span class="panel-chip">五档思考</span></div>
-              <div class="panel-block">智能体工作台</div>
-              <div class="panel-line w85"></div>
-            </div>
-          </div>
-        </div>
-      </article>
+      <ol class="numlist">
+        <li><span class="n">01</span><h3>先自己用一周</h3><p>立项前提是自己真的会用到。写完自用一周，一周后自己都懒得打开，就停掉，不对外发布。</p></li>
+        <li><span class="n">02</span><h3>安装路径必须最短</h3><p>把"从下载到跑起来需要几步"当硬指标。能双击就双击，能一条命令就一条命令。</p></li>
+        <li><span class="n">03</span><h3>错误信息写给人看</h3><p>检测不到依赖就给出安装命令，网络不通就说清是哪一步。能自动修的自动修，不能的说清楚怎么手动修。</p></li>
+        <li><span class="n">04</span><h3>文档与代码同步写</h3><p>README 不是发布前的补作业。每个功能的说明在功能完成当天写完，包括它做不到什么。</p></li>
+        <li><span class="n">05</span><h3>公开发布即开源</h3><p>所有作品发布时同步公开源码，许可尽量选宽松的。不做"社区版 / 专业版"。</p></li>
+      </ol>
     </div>
   </section>
 
-  <!-- ============ 引言 ============ -->
-  <section class="pull-band">
-    <div class="wrap reveal">
-      <blockquote>能做出来就先做出来，做完开源，比讨论半年有意义。</blockquote>
+  <!-- ================= 引言 ================= -->
+  <section class="pull">
+    <div class="wrap">
+      <blockquote>能做出来就先做出来，做完开源，<em>比讨论半年</em>有意义。</blockquote>
       <cite>—— 一直挂在嘴边的一句话</cite>
     </div>
   </section>
 
-  <!-- ============ 工作方式 ============ -->
-  <section class="section" id="how">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <h2>怎么做事</h2>
-        <p>从想法到发布，中间只发生这五件事。</p>
+  <!-- ================= 关于 ================= -->
+  <section class="sec" id="about">
+    <div class="wrap about">
+      <div class="about-copy">
+        <h2>一间没有流程的工作室。</h2>
+        <p>巨天工作室成立于 2026 年 8 月。它最初只是 GitHub 上的一个账号，用来放一些"自己要用、但世上没有"的小工具；后来东西越堆越多，就干脆给它起了个名字。</p>
+        <p>工作室目前只有一个人。这不是谦虚，是事实。这意味着迭代很快、沟通链路极短，也同样意味着有些事情做不完。我们选择把这一点写在官网上，而不是包装成某种说法。</p>
+        <p>判断一个想法值不值得做，只用一条标准：做完之后，会不会有人真的每天用它。</p>
+        <div class="ctas">
+          <a class="btn" href="https://github.com/deepseekv5" target="_blank" rel="noopener">GitHub 主页 <i>↗</i></a>
+          <a class="btn btn-line" href="https://deepseekv5.github.io/" target="_blank" rel="noopener">个人主页</a>
+        </div>
       </div>
-      <ol class="numlist">
-        <li class="reveal"><span class="n">01</span><h3>先自己用一周</h3><p>任何工具的立项前提是自己真的会用到。写完先自用一周，一周后自己都懒得打开，就停掉，不对外发布。</p></li>
-        <li class="reveal"><span class="n">02</span><h3>安装路径必须最短</h3><p>把"从下载到跑起来需要几步"当硬指标。能双击就双击，能一条命令就一条命令。</p></li>
-        <li class="reveal"><span class="n">03</span><h3>错误信息写给人看</h3><p>检测不到依赖就给出安装命令，网络不通就说清是哪一步。能自动修的自动修，不能的说清楚怎么手动修。</p></li>
-        <li class="reveal"><span class="n">04</span><h3>文档与代码同步写</h3><p>README 不是发布前的补作业。每个功能的说明在功能完成当天写完，包括它做不到什么。</p></li>
-        <li class="reveal"><span class="n">05</span><h3>公开发布即开源</h3><p>所有作品发布时同步公开源码，许可尽量选宽松的。不做"社区版 / 专业版"。</p></li>
-      </ol>
+      <dl class="spec-list">
+        <div><dt>Founded</dt><dd>2026 年 8 月</dd></div>
+        <div><dt>Location</dt><dd>中国</dd></div>
+        <div><dt>Team</dt><dd>1 人</dd></div>
+        <div><dt>Fields</dt><dd>桌面工具 / 网页图形 / 自动化</dd></div>
+        <div><dt>Status</dt><dd>开源运作中</dd></div>
+        <div><dt>License</dt><dd>MIT / Apache-2.0，按项目</dd></div>
+        <div><dt>Not doing</dt><dd>账号体系 / 数据收集 / 付费墙</dd></div>
+        <div><dt>Shipping</dt><dd>发布即开源，代码与文档同步</dd></div>
+      </dl>
     </div>
   </section>
 
-  <!-- ============ 技术 ============ -->
-  <section class="section" id="stack">
+  <!-- ================= FAQ ================= -->
+  <section class="sec" id="faq">
     <div class="wrap">
-      <div class="sec-head reveal">
-        <h2>用什么做的</h2>
-        <p>选型的默认前提：轻依赖、可离线、可自托管。</p>
-      </div>
-      <div class="cards">
-        <div class="card reveal"><span class="card-num">01</span><h3>语言</h3><p>TypeScript 用于图形与数据结构复杂的项目，JavaScript 用于与 DOM 直接打交道的注入脚本，Python 用于桌面工具。</p><div class="card-foot"><span class="card-tag">TypeScript</span><span class="card-tag">JavaScript</span><span class="card-tag">Python</span></div></div>
-        <div class="card reveal"><span class="card-num">02</span><h3>前端与图形</h3><p>Next.js 处理服务端接口与静态导出两种形态，Three.js 负责 WebGL 渲染。</p><div class="card-foot"><span class="card-tag">Next.js</span><span class="card-tag">Three.js</span><span class="card-tag">WebGL</span></div></div>
-        <div class="card reveal"><span class="card-num">03</span><h3>桌面与自动化</h3><p>Electron 一份代码覆盖两个平台，Playwright 驱动真实浏览器，可复用登录态。</p><div class="card-foot"><span class="card-tag">Electron</span><span class="card-tag">Playwright</span><span class="card-tag">Vite</span></div></div>
-        <div class="card reveal"><span class="card-num">04</span><h3>存储与部署</h3><p>SQLite 单文件零配置，适合桌面端本地记忆。Docker 一条命令起服务。</p><div class="card-foot"><span class="card-tag">SQLite</span><span class="card-tag">Docker</span><span class="card-tag">GitHub Actions</span></div></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ 更新记录 ============ -->
-  <section class="section" id="log">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <h2>更新记录</h2>
-        <p>按时间倒序，只记实际发生的事。</p>
-      </div>
-      <ol class="numlist">
-        <li class="reveal"><span class="n">10-23</span><h3>官网改版</h3><p>三站统一改为新的设计语言：大标题、柔和光晕、1px 边框、大圆角卡片、滚动渐显。赶上 1024 程序员节，加了节日条与倒计时。</p></li>
-        <li class="reveal"><span class="n">10-19</span><h3>个人主页新增小说区</h3><p>两篇化名写作的校园故事共 16 章约 5.3 万字，密码进入，对搜索引擎隐藏。</p></li>
-        <li class="reveal"><span class="n">10-03</span><h3>全站 SEO 优化</h3><p>结构化数据、OG 卡片、站点地图、分享图、FAQPage、图片 WebP。</p></li>
-        <li class="reveal"><span class="n">09-21</span><h3>八种界面风格</h3><p>正常 / 猫娘 / 搞笑 / 终端 / 报纸 / 蓝图 / 手账 / 像素，各自有独立的视觉骨架。</p></li>
-        <li class="reveal"><span class="n">08-29</span><h3>Arcadia Base 完成</h3><p>真实方块贴图、流体渲染、三模式相机与模型解析。</p></li>
-        <li class="reveal"><span class="n">08-27</span><h3>工作室成立</h3><p>GitHub 账号建立，第一批工具项目开始开源。</p></li>
-      </ol>
-    </div>
-  </section>
-
-  <!-- ============ FAQ ============ -->
-  <section class="section" id="faq">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <h2>常见问题</h2>
-        <p>被问过、或者迟早会被问到的问题。</p>
+      <div class="sec-head">
+        <div class="sec-n"><span>问答</span> / FAQ</div>
+        <h2>被问过、或者迟早会被问到的。</h2>
       </div>
       <div class="faq">
-        <details class="reveal"><summary>工作室是公司在运营吗？</summary><div class="a"><p>不是。目前没有任何公司实体，也没有团队成员，全部工作由一个人完成——就是字面意义上的一个人。</p></div></details>
-        <details class="reveal"><summary>为什么所有项目都开源？</summary><div class="a"><p>两个原因。一是这些工具本来就是为"自己要用"而写的，开源不会损失什么；二是开源之后别人可以直接接手，项目不至于因为某天没人维护就彻底消失。</p></div></details>
-        <details class="reveal"><summary>项目会长期维护吗？</summary><div class="a"><p>不做承诺。活跃的、自己每天都在用的项目会持续更新；用不上的会进入低频维护状态。所有代码开源，任何人都可以 fork 出去继续做。</p></div></details>
-        <details class="reveal"><summary>可以商用吗？</summary><div class="a"><p>看具体项目的许可证。KittenN Cyberpunk Editor 是 MIT，可以商用；Arcadia Base 沿用上游许可条款，商用前请先确认上游要求。</p></div></details>
-        <details class="reveal"><summary>巨天 Agent 什么时候能下载？</summary><div class="a"><p>目前是预览版，尚未开放下载，也没有确定的发布日期。两个平台都会做：macOS（Apple Silicon）与 Windows（x64）。</p></div></details>
-        <details class="reveal"><summary>网站有没有统计脚本或 Cookie？</summary><div class="a"><p>没有。三个站点都是纯静态页面，不含统计、不含广告、不含 Cookie，也不加载第三方资源。深浅主题偏好存在浏览器本地。</p></div></details>
+        <details open><summary>工作室是公司在运营吗？</summary><div class="a"><p>不是。目前没有任何公司实体，也没有团队成员，全部工作由一个人完成——就是字面意义上的一个人。</p></div></details>
+        <details><summary>为什么所有项目都开源？</summary><div class="a"><p>两个原因。一是这些工具本来就是为"自己要用"而写的，开源不会损失什么；二是开源之后别人可以直接接手，项目不至于因为某天没人维护就彻底消失。</p></div></details>
+        <details><summary>项目会长期维护吗？</summary><div class="a"><p>不做承诺。活跃的、自己每天都在用的项目会持续更新；用不上的会进入低频维护状态。所有代码开源，任何人都可以 fork 出去继续做。</p><p>如果你希望接手某个项目的维护，直接开 Issue 说就行，我们很乐意把维护权交出去。</p></div></details>
+        <details><summary>可以商用吗？</summary><div class="a"><p>看具体项目的许可证。KittenN Cyberpunk Editor 是 MIT，可以商用；Arcadia Base 沿用上游许可条款，商用前请先确认上游要求。</p></div></details>
+        <details><summary>巨天 Agent 什么时候能下载？</summary><div class="a"><p>目前是预览版，尚未开放下载，也没有确定的发布日期。可以确定的是两个平台都会做：macOS（Apple Silicon）与 Windows（x64）。发布消息会在 GitHub 与巨天 Agent 官网同步。</p></div></details>
+        <details><summary>网站有没有统计脚本或 Cookie？</summary><div class="a"><p>没有。纯静态页面，不含统计、不含广告、不含 Cookie。深浅主题与风格偏好存在浏览器本地。</p></div></details>
+        <details><summary>发现了 Bug 怎么反馈？</summary><div class="a"><p>在对应仓库开 Issue 是最快的方式。请附上系统版本、项目版本、复现步骤和完整报错信息——尤其是终端里的原始输出，比截图有用得多。</p></div></details>
+        <details><summary>可以找工作室做定制开发吗？</summary><div class="a"><p>目前不接商业项目。如果你有一个具体的、开源的小工具想法，可以开 Issue 聊，觉得有意思的话我们有可能会做。</p></div></details>
       </div>
     </div>
   </section>
 
-  <!-- ============ CTA ============ -->
+  <!-- ================= CTA ================= -->
   <section class="cta" id="contact">
-    <div class="cta-bg" aria-hidden="true"></div>
-    <div class="wrap reveal">
-      <h2>想法、Bug、合作，都欢迎来 GitHub。</h2>
-      <p>我们读每一条 Issue，只是回复速度取决于课业安排。</p>
-      <div class="hero-cta">
-        <a class="btn btn-primary btn-lg" href="https://github.com/deepseekv5" target="_blank" rel="noopener">访问 GitHub 主页</a>
-        <a class="btn btn-ghost btn-lg" href="https://deepseekv5.github.io/jutian-agent/" target="_blank" rel="noopener">巨天 Agent 官网</a>
+    <div class="wrap">
+      <div class="cta-in">
+        <h2>想法、Bug、合作，<em>都欢迎来 GitHub</em>。</h2>
+        <p>我们读每一条 Issue，只是回复速度取决于课业安排——如果不急，请给它一点时间。</p>
+        <div class="ctas">
+          <a class="btn" href="https://github.com/deepseekv5" target="_blank" rel="noopener">访问 GitHub <i>↗</i></a>
+          <a class="btn btn-line" href="https://deepseekv5.github.io/jutian-agent/" target="_blank" rel="noopener">巨天 Agent 官网</a>
+          <a class="btn btn-line" href="https://deepseekv5.github.io/sitemap.html" target="_blank" rel="noopener">站点地图</a>
+        </div>
       </div>
     </div>
   </section>
@@ -344,7 +382,7 @@
   <div class="wrap">
     <div class="foot-top">
       <div class="foot-brand">
-        <b>巨天工作室</b><span>JUTIAN STUDIO</span>
+        <b>巨天工作室</b><span class="s">JUTIAN STUDIO</span>
         <p>一间独立运作的小型技术工作室。没有融资，没有团队，也没有路线图 PPT。</p>
       </div>
       <div>
@@ -357,11 +395,11 @@
         </ul>
       </div>
       <div>
-        <h5>站点</h5>
+        <h5>本站</h5>
         <ul>
-          <li><a href="#projects">项目</a></li>
+          <li><a href="#products">项目</a></li>
           <li><a href="#how">工作方式</a></li>
-          <li><a href="#log">更新记录</a></li>
+          <li><a href="#about">关于</a></li>
           <li><a href="#faq">常见问题</a></li>
         </ul>
       </div>
@@ -376,7 +414,7 @@
     </div>
     <div class="foot-note">
       <span data-v="foot">© 2026 巨天工作室 · 本站纯静态 · 无统计 · 无 Cookie</span>
-      <span>最后更新 2026-10-23</span>
+      <span>最后更新 2026-12-02</span>
     </div>
   </div>
 </footer>
