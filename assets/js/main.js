@@ -214,6 +214,21 @@
     }, { passive: true });
   }
 
+  /* ---------- Hero 滚动视差 ---------- */
+  var heroBg = document.querySelector('.hero-bg');
+  if (heroBg && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var rafP = null;
+    function onParallax() {
+      if (rafP) return;
+      rafP = requestAnimationFrame(function () {
+        rafP = null;
+        heroBg.style.setProperty('--parallax-y', (window.scrollY * .28) + 'px');
+      });
+    }
+    window.addEventListener('scroll', onParallax, { passive: true });
+    onParallax();
+  }
+
   /* ---------- 导航高亮 ---------- */
   var links = [].slice.call(document.querySelectorAll('.nav-links a[href^="#"]'));
   function onScroll() {
