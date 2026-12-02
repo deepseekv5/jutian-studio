@@ -1379,3 +1379,68 @@ html[data-skin="paper"] .entry-links .tlink:hover {
   .cta .hero-actions { flex-direction: column; width: 100%; }
   .cta .hero-actions .btn { width: 100%; }
 }
+
+/* ============================================================
+   Hero 标题逐词动画 + 小说页精致化
+   ============================================================ */
+
+/* --- Hero 标题逐词动画（Apple 发布会风） --- */
+h1 .word {
+  display: inline-block;
+  opacity: 0; transform: translateY(28px) rotateX(-45deg) scale(.96);
+  transition: opacity .85s var(--ease-spring), transform .85s var(--ease-spring);
+  transform-origin: 50% 100%;
+}
+h1 .word.in { opacity: 1; transform: none; }
+h1 .grad .word {
+  background: linear-gradient(105deg, var(--accent), var(--accent-2), var(--accent-3));
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+}
+
+/* --- Hero 副标题延迟入场 --- */
+.hero-sub {
+  opacity: 0; transform: translateY(18px);
+  transition: opacity .9s var(--ease-spring) .35s, transform .9s var(--ease-spring) .35s;
+}
+.hero-sub.in, .js-ready .hero-sub { opacity: 1; transform: none; }
+
+/* --- Hero 按钮延迟入场 --- */
+.hero-actions {
+  opacity: 0; transform: translateY(18px);
+  transition: opacity .9s var(--ease-spring) .55s, transform .9s var(--ease-spring) .55s;
+}
+.hero-actions.in, .js-ready .hero-actions { opacity: 1; transform: none; }
+
+/* --- 小说页标题逐词动画 --- */
+.hero-title .word {
+  display: inline-block;
+  opacity: 0; transform: translateY(22px);
+  transition: opacity .7s var(--ease-spring), transform .7s var(--ease-spring);
+}
+.hero-title .word.in { opacity: 1; transform: none; }
+
+/* --- 小说正文段落渐入 --- */
+.prose p {
+  opacity: 0; transform: translateY(16px);
+  transition: opacity .7s var(--ease-spring), transform .7s var(--ease-spring);
+}
+.prose p.in { opacity: 1; transform: none; }
+
+/* --- 小说页导航链接微动 --- */
+.toc-list a {
+  opacity: 0; transform: translateX(-12px);
+  transition: opacity .5s var(--ease-spring), transform .5s var(--ease-spring), color .3s, padding-left .3s var(--ease-spring);
+}
+.toc-list a.in { opacity: 1; transform: none; }
+.toc-list a:hover { color: var(--accent); padding-left: 8px; }
+
+/* --- 小说页按钮光泽 --- */
+html[data-skin="paper"] .entry-links .tlink {
+  position: relative; overflow: hidden;
+}
+html[data-skin="paper"] .entry-links .tlink::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(105deg, transparent 32%, rgba(255,255,255,.22) 48%, transparent 62%);
+  transform: translateX(-130%); transition: transform .8s var(--ease-spring);
+}
+html[data-skin="paper"] .entry-links .tlink:hover::after { transform: translateX(130%); }

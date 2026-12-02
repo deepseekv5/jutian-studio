@@ -169,6 +169,40 @@
   }
   splitWords();
 
+  /* ---------- 小说页逐词动画 ---------- */
+  function novelSplit() {
+    var titles = [].slice.call(document.querySelectorAll('.hero-title'));
+    titles.forEach(function (h) {
+      if (h.dataset.split) return;
+      h.dataset.split = '1';
+      var walker = document.createTreeWalker(h, NodeFilter.SHOW_TEXT, null);
+      var nodes = [];
+      while (walker.nextNode()) nodes.push(walker.currentNode);
+      nodes.forEach(function (node) {
+        var text = node.textContent;
+        if (!text.trim()) return;
+        var frag = document.createDocumentFragment();
+        text.split(/(\s+)/).forEach(function (part) {
+          if (!part) return;
+          if (/^\s+$/.test(part)) {
+            frag.appendChild(document.createTextNode(part));
+          } else {
+            var span = document.createElement('span');
+            span.className = 'word';
+            span.textContent = part;
+            frag.appendChild(span);
+          }
+        });
+        node.parentNode.replaceChild(frag, node);
+      });
+      var words = [].slice.call(h.querySelectorAll('.word'));
+      words.forEach(function (w, i) {
+        setTimeout(function () { w.classList.add('in'); }, 80 + i * 65);
+      });
+    });
+  }
+  novelSplit();
+
   /* ---------- 数字滚动动画 ---------- */
   function animateNumbers() {
     var nums = [].slice.call(document.querySelectorAll('.stat-num'));
