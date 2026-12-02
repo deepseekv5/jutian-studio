@@ -4,6 +4,7 @@
    ============================================================ */
 (function () {
   'use strict';
+  document.documentElement.classList.add('js-ready');
 
   var root = document.documentElement;
   var THEME_KEY = 'jt-theme';
