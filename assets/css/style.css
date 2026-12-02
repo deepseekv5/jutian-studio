@@ -839,3 +839,42 @@ html[data-skin="paper"] .facts dd { text-shadow: none; }
 /* --- 纸色模式关闭发光 --- */
 html[data-skin="paper"] .stage { background-image: none; }
 html[data-skin="paper"] .brand-title::after { background: var(--acc); box-shadow: none; }
+
+/* ============================================================
+   视觉增强四 · 英文副标 / 滚动进度 / 编号徽章
+   ============================================================ */
+
+/* --- 品牌英文像素字副标 --- */
+.brand-en {
+  font-family: var(--display); font-size: clamp(11px, 1.4vw, 15px);
+  letter-spacing: .38em; text-transform: uppercase;
+  color: color-mix(in srgb, var(--acc) 78%, var(--muted));
+  margin-top: 18px;
+}
+
+/* --- 顶部滚动进度条 --- */
+.scroll-progress {
+  position: fixed; top: 0; left: 0; height: 2px; width: 100%;
+  transform-origin: left; transform: scaleX(0);
+  background: linear-gradient(90deg, var(--acc), color-mix(in srgb, var(--acc) 55%, #fff));
+  box-shadow: 0 0 12px color-mix(in srgb, var(--acc) 55%, transparent);
+  z-index: 99; pointer-events: none;
+}
+
+/* --- 卡片编号徽章（像素字） --- */
+.member .no {
+  display: inline-block; padding: 5px 10px; border: 1px solid var(--line);
+  border-radius: 8px; background: color-mix(in srgb, var(--acc) 6%, transparent);
+  color: color-mix(in srgb, var(--acc) 80%, var(--muted));
+}
+
+/* --- 数据栏标签更精致 --- */
+.facts dt { letter-spacing: .12em; text-transform: uppercase; font-size: 11px; }
+.facts > div {
+  padding: 18px 12px; border: 1px solid var(--line); border-radius: 14px;
+  background: color-mix(in srgb, var(--pill) 55%, transparent);
+}
+
+/* --- Trust 区 hover 轻微放大 --- */
+.trust:hover { transform: translateY(-2px); }
+.trust { transition: transform .35s var(--ease); }
