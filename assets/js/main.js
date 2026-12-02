@@ -135,6 +135,51 @@
   window.addEventListener('scroll', onProgress, { passive: true });
   onProgress();
 
+  /* ---------- 数字滚动动画 ---------- */
+  function animateNumbers() {
+    var nums = [].slice.call(document.querySelectorAll('.stat-num'));
+    if (!nums.length) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var io2 = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var el = en.target;
+        var raw = el.textContent.trim();
+        var m = raw.match(/^(\d+)/);
+        if (!m) { io2.unobserve(el); return; }
+        var target = parseInt(m[1], 10);
+        var suffix = raw.slice(m[1].length);
+        var dur = 1100, t0 = null;
+        function step(ts) {
+          if (!t0) t0 = ts;
+          var p = Math.min((ts - t0) / dur, 1);
+          var eased = 1 - Math.pow(1 - p, 3);
+          el.textContent = Math.round(target * eased) + suffix;
+          if (p < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+        io2.unobserve(el);
+      });
+    }, { threshold: 0.6 });
+    nums.forEach(function (el) { io2.observe(el); });
+  }
+  animateNumbers();
+
+  /* ---------- Hero 鼠标视差 ---------- */
+  var heroContent = document.querySelector('.hero-content');
+  if (heroContent && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var raf = null;
+    document.addEventListener('mousemove', function (e) {
+      if (raf) return;
+      raf = requestAnimationFrame(function () {
+        raf = null;
+        var x = (e.clientX / window.innerWidth - .5) * 8;
+        var y = (e.clientY / window.innerHeight - .5) * 6;
+        heroContent.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)';
+      });
+    }, { passive: true });
+  }
+
   /* ---------- 导航高亮 ---------- */
   var links = [].slice.call(document.querySelectorAll('.nav-links a[href^="#"]'));
   function onScroll() {

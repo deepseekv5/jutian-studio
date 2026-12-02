@@ -908,3 +908,60 @@ html[data-skin="paper"] .btn-primary { background: var(--accent); color: var(--a
 /* --- 页脚底部更精致 --- */
 .foot-note { border-top-color: var(--line-2); }
 .foot-note span:last-child { font-family: var(--mono); font-size: 10.5px; letter-spacing: .06em; }
+
+/* ============================================================
+   可访问性 + 移动端精修
+   ============================================================ */
+
+/* --- 跳过链接 --- */
+.skip-link {
+  position: absolute; top: -60px; left: 16px; z-index: 200;
+  padding: 12px 20px; border-radius: 980px;
+  background: var(--accent); color: var(--acc-ink);
+  font-family: var(--sans); font-size: 14px; font-weight: 600;
+  transition: top .35s var(--ease-spring);
+}
+.skip-link:focus { top: 12px; }
+
+/* --- 触摸目标不小于 44px --- */
+@media (pointer: coarse) {
+  .btn { min-height: 48px; }
+  .nav-links a { padding: 12px 16px; }
+  .icon-btn, .menu-btn { width: 44px; height: 44px; }
+}
+
+/* --- 移动端 hero 字号 --- */
+@media (max-width: 420px) {
+  h1 { font-size: clamp(36px, 12vw, 56px); }
+  .hero-sub { font-size: 16px; }
+  .hero-eyebrow { font-size: 11px; padding: 6px 12px; }
+  .btn { padding: 0 18px; }
+}
+
+/* --- 移动端卡片 --- */
+@media (max-width: 560px) {
+  .card { padding: 24px 22px 26px; }
+  .card-thumb { height: 132px; }
+  .card h3 { font-size: 22px; }
+  .card .claim { font-size: 16px; }
+}
+
+/* --- 深色模式下卡片更柔和 --- */
+[data-theme="dark"] .card { background: rgba(255,255,255,.045); }
+[data-theme="light"] .card { background: rgba(255,255,255,.72); }
+
+/* --- 高对比度模式 --- */
+@media (prefers-contrast: more) {
+  :root {
+    --fg: #000; --fg-2: #222; --fg-3: #444; --muted: #333;
+    --line: rgba(0,0,0,.35); --line-2: rgba(0,0,0,.5);
+    --card: #fff; --card-2: #fff; --pill: rgba(0,0,0,.1);
+    --accent: #0040dd; --accent-2: #5b21b6; --accent-3: #be123c;
+  }
+}
+
+/* --- 打印样式 --- */
+@media print {
+  .scroll-progress, .skip-link, .hero-bg, .cta-bg { display: none !important; }
+  .card, .tile, .stat { break-inside: avoid; }
+}
