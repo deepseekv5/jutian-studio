@@ -878,3 +878,31 @@ html[data-skin="paper"] .brand-title::after { background: var(--acc); box-shadow
 /* --- Trust 区 hover 轻微放大 --- */
 .trust:hover { transform: translateY(-2px); }
 .trust { transition: transform .35s var(--ease); }
+
+/* ============================================================
+   视觉增强五 · Hero 视觉中心
+   ============================================================ */
+.hero::after {
+  content: ""; position: absolute; left: 50%; top: 42%; translate: -50% -50%;
+  width: min(560px, 82vw); height: min(560px, 82vw);
+  border: 1px solid color-mix(in srgb, var(--acc) 16%, transparent);
+  border-radius: 50%; pointer-events: none; z-index: -1;
+  background: radial-gradient(circle, color-mix(in srgb, var(--acc) 7%, transparent), transparent 66%);
+}
+.hero {
+  background:
+    radial-gradient(circle 1px at 50% 42%, color-mix(in srgb, var(--acc) 22%, transparent), transparent 100%);
+}
+.hero-bottom { position: relative; }
+.hero-bottom::before {
+  content: ""; position: absolute; left: 50%; top: -34px; translate: -50% 0;
+  width: 1px; height: 34px;
+  background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--acc) 55%, transparent));
+}
+
+/* 品牌名入场更戏剧 */
+.brand-title, .display-title { will-change: transform, opacity; }
+.hero-description { max-width: 32em; margin-inline: auto; }
+
+/* 纸色模式下柔化 */
+html[data-skin="paper"] .hero::after { border-color: color-mix(in srgb, var(--acc) 12%, transparent); }
