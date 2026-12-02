@@ -1804,3 +1804,81 @@ body::before {
 .cta.in .cta-in, .js-ready .cta.in .cta-in {
   opacity: 1; transform: none;
 }
+
+/* ============================================================
+   小说页进一步 + 404 细节
+   ============================================================ */
+
+/* --- 小说页 hero 渐变 --- */
+html[data-skin="paper"] .hero {
+  background:
+    radial-gradient(ellipse 55% 65% at 50% -8%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 72%),
+    radial-gradient(ellipse 45% 55% at 82% 22%, color-mix(in srgb, var(--accent-2) 14%, transparent), transparent 72%),
+    radial-gradient(ellipse 42% 48% at 18% 78%, color-mix(in srgb, var(--accent-3) 12%, transparent), transparent 72%);
+}
+
+/* --- 小说页标题渐变 --- */
+html[data-skin="paper"] .hero-title {
+  background: linear-gradient(135deg, var(--fg) 52%, color-mix(in srgb, var(--accent) 55%, var(--fg)));
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+}
+
+/* --- 小说页卡片 hover --- */
+html[data-skin="paper"] .entry:hover {
+  transform: translateY(-8px) scale(1.01);
+  box-shadow:
+    0 8px 24px rgba(0,0,0,.1),
+    0 32px 64px rgba(0,0,0,.18),
+    0 0 0 2px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+/* --- 小说页正文首字下沉 --- */
+html[data-skin="paper"] .prose p:first-of-type::first-letter {
+  font-family: var(--display); font-size: 3.6em; float: left;
+  line-height: .86; padding: 12px 16px 0 0; font-weight: 700;
+  background: linear-gradient(180deg, var(--accent), var(--accent-2));
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+}
+
+/* --- 小说页导航链接微动 --- */
+html[data-skin="paper"] .toc-list a:hover {
+  padding-left: 10px; color: var(--accent);
+  transition: padding-left .4s var(--ease-spring), color .35s;
+}
+
+/* --- 小说页按钮光泽 --- */
+html[data-skin="paper"] .entry-links .tlink {
+  position: relative; overflow: hidden;
+}
+html[data-skin="paper"] .entry-links .tlink::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(105deg, transparent 32%, rgba(255,255,255,.22) 48%, transparent 62%);
+  transform: translateX(-130%); transition: transform .8s var(--ease-spring);
+}
+html[data-skin="paper"] .entry-links .tlink:hover::after { transform: translateX(130%); }
+
+/* --- 小说页密码门更精致 --- */
+html[data-skin="paper"] .lock input:focus {
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+html[data-skin="paper"] .lock button {
+  box-shadow: 0 4px 18px color-mix(in srgb, var(--accent) 28%, transparent);
+}
+html[data-skin="paper"] .lock button:hover {
+  box-shadow: 0 8px 28px color-mix(in srgb, var(--accent) 38%, transparent);
+}
+
+/* --- 404 页星云更明显 --- */
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(ellipse 45% 55% at 22% 30%, rgba(120,80,220,.52), transparent 68%),
+    radial-gradient(ellipse 50% 50% at 78% 22%, rgba(30,120,235,.48), transparent 70%),
+    radial-gradient(ellipse 55% 45% at 55% 82%, rgba(235,60,120,.42), transparent 70%);
+  filter: blur(28px) saturate(135%);
+}
+
+/* --- 404 页代码发光 --- */
+.code {
+  text-shadow: 0 4px 28px color-mix(in srgb, var(--accent) 35%, transparent);
+}
