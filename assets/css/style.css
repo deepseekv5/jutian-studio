@@ -1519,3 +1519,49 @@ html[data-skin="paper"] .prose p:first-of-type::first-letter {
   background: linear-gradient(180deg, var(--accent), var(--accent-2));
   -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
 }
+
+/* ============================================================
+   性能 + 交互完善
+   ============================================================ */
+
+/* --- 减少重绘 --- */
+.hero-bg, .cta-bg, .quote::before, .quote::after {
+  will-change: transform, opacity;
+  contain: paint;
+}
+
+/* --- 卡片 hover 更流畅 --- */
+.card, .tile, .stat {
+  will-change: transform;
+  backface-visibility: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* --- 按钮更流畅 --- */
+.btn, .card-link, .tlink {
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+/* --- 导航更流畅 --- */
+.nav {
+  will-change: background-color, backdrop-filter;
+}
+
+/* --- 小说页滚动更流畅 --- */
+.prose { will-change: opacity; }
+.prose p { will-change: opacity, transform; }
+
+/* --- 焦点环更精致 --- */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 10px;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+/* --- 高对比度模式 --- */
+@media (prefers-contrast: more) {
+  .btn-primary { background: var(--accent); color: var(--acc-ink); border: 2px solid var(--acc-ink); }
+  .card, .tile, .stat { border-width: 2px; }
+}
