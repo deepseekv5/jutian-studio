@@ -1678,3 +1678,74 @@ body::before {
     radial-gradient(ellipse 55% 45% at 55% 82%, rgba(235,60,120,.4), transparent 70%);
   filter: blur(28px) saturate(135%);
 }
+
+/* ============================================================
+   Hero 视觉中心 + 数字滚动
+   ============================================================ */
+
+/* --- Hero 中心光晕（Apple 发布会风） --- */
+.hero-content::after {
+  content: ""; position: absolute; left: 50%; top: 38%; translate: -50% -50%;
+  width: min(860px, 96vw); height: min(520px, 58vw);
+  border-radius: 50%; pointer-events: none; z-index: -1;
+  background:
+    radial-gradient(ellipse 55% 55% at 50% 50%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 68%),
+    radial-gradient(ellipse 45% 45% at 28% 32%, color-mix(in srgb, var(--accent-2) 10%, transparent), transparent 68%),
+    radial-gradient(ellipse 45% 45% at 72% 68%, color-mix(in srgb, var(--accent-3) 8%, transparent), transparent 68%);
+  filter: blur(28px);
+  animation: heroPulse 11s var(--ease) infinite alternate;
+}
+@keyframes heroPulse {
+  0% { transform: translate(-50%, -50%) scale(1) rotate(0deg); opacity: .82; }
+  100% { transform: translate(-50%, -50%) scale(1.1) rotate(3deg); opacity: 1; }
+}
+
+/* --- 数字滚动发光 --- */
+.stat-num {
+  position: relative; z-index: 1;
+}
+.stat-num::before {
+  content: ""; position: absolute; inset: -8px -14px; z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, color-mix(in srgb, var(--accent) 14%, transparent), transparent 70%);
+  opacity: 0; transition: opacity .6s var(--ease);
+}
+.stat:hover .stat-num::before { opacity: 1; }
+
+/* --- 数字单位发光 --- */
+.stat-num small {
+  transition: color .4s var(--ease);
+}
+.stat:hover .stat-num small {
+  -webkit-text-fill-color: var(--accent);
+}
+
+/* --- Hero 按钮组更醒目 --- */
+.hero-actions .btn {
+  position: relative; overflow: hidden;
+}
+.hero-actions .btn::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(105deg, transparent 32%, rgba(255,255,255,.18) 48%, transparent 62%);
+  transform: translateX(-130%); transition: transform .9s var(--ease-spring);
+}
+.hero-actions .btn:hover::after { transform: translateX(130%); }
+
+/* --- 章节标题更精致 --- */
+.section h2::after {
+  content: ""; display: block; width: 72px; height: 3px;
+  margin: 22px auto 0; border-radius: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent-3));
+  box-shadow: 0 2px 20px color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+/* --- 页脚精致化 --- */
+.foot {
+  background:
+    radial-gradient(ellipse 55% 80% at 50% 130%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 72%),
+    color-mix(in srgb, var(--bg-2) 55%, var(--bg));
+}
+.foot-brand b {
+  background: linear-gradient(135deg, var(--fg) 52%, color-mix(in srgb, var(--accent) 65%, var(--fg)));
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+}
