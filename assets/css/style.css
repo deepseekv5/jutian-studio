@@ -1625,3 +1625,56 @@ html[data-skin="paper"] .prose p:first-of-type::first-letter {
 .cta.in .cta-in, .js-ready .cta.in .cta-in {
   opacity: 1; transform: none;
 }
+
+/* ============================================================
+   404/站点地图页细节
+   ============================================================ */
+
+/* --- 404 页动画 --- */
+.code {
+  opacity: 0; transform: translateY(32px) scale(.92);
+  animation: codeIn .9s var(--ease-spring) .15s forwards;
+}
+@keyframes codeIn {
+  to { opacity: 1; transform: none; }
+}
+.sub {
+  opacity: 0; transform: translateY(18px);
+  animation: fadeUp .8s var(--ease-spring) .35s forwards;
+}
+.msg {
+  opacity: 0; transform: translateY(18px);
+  animation: fadeUp .8s var(--ease-spring) .5s forwards;
+}
+.actions {
+  opacity: 0; transform: translateY(18px);
+  animation: fadeUp .8s var(--ease-spring) .65s forwards;
+}
+.links a {
+  opacity: 0; transform: translateY(22px);
+  animation: fadeUp .8s var(--ease-spring) forwards;
+}
+.links a:nth-child(1) { animation-delay: .8s; }
+.links a:nth-child(2) { animation-delay: .92s; }
+.links a:nth-child(3) { animation-delay: 1.04s; }
+.links a:nth-child(4) { animation-delay: 1.16s; }
+@keyframes fadeUp {
+  to { opacity: 1; transform: none; }
+}
+
+/* --- 站点地图页动画 --- */
+.card, .tile {
+  opacity: 0; transform: translateY(28px);
+  transition: opacity .85s var(--ease-spring), transform .85s var(--ease-spring), background .45s, border-color .45s, box-shadow .6s;
+}
+.card.in, .tile.in { opacity: 1; transform: none; }
+
+/* --- 404 页星云更明显 --- */
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(ellipse 45% 55% at 22% 30%, rgba(120,80,220,.5), transparent 68%),
+    radial-gradient(ellipse 50% 50% at 78% 22%, rgba(30,120,235,.45), transparent 70%),
+    radial-gradient(ellipse 55% 45% at 55% 82%, rgba(235,60,120,.4), transparent 70%);
+  filter: blur(28px) saturate(135%);
+}
