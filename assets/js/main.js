@@ -135,6 +135,40 @@
   window.addEventListener('scroll', onProgress, { passive: true });
   onProgress();
 
+  /* ---------- 标题逐词入场 ---------- */
+  function splitWords() {
+    var h1s = [].slice.call(document.querySelectorAll('h1'));
+    h1s.forEach(function (h) {
+      if (h.dataset.split) return;
+      h.dataset.split = '1';
+      var walker = document.createTreeWalker(h, NodeFilter.SHOW_TEXT, null);
+      var nodes = [];
+      while (walker.nextNode()) nodes.push(walker.currentNode);
+      nodes.forEach(function (node) {
+        var text = node.textContent;
+        if (!text.trim()) return;
+        var frag = document.createDocumentFragment();
+        text.split(/(\s+)/).forEach(function (part) {
+          if (!part) return;
+          if (/^\s+$/.test(part)) {
+            frag.appendChild(document.createTextNode(part));
+          } else {
+            var span = document.createElement('span');
+            span.className = 'word';
+            span.textContent = part;
+            frag.appendChild(span);
+          }
+        });
+        node.parentNode.replaceChild(frag, node);
+      });
+      var words = [].slice.call(h.querySelectorAll('.word'));
+      words.forEach(function (w, i) {
+        setTimeout(function () { w.classList.add('in'); }, 90 + i * 70);
+      });
+    });
+  }
+  splitWords();
+
   /* ---------- 数字滚动动画 ---------- */
   function animateNumbers() {
     var nums = [].slice.call(document.querySelectorAll('.stat-num'));

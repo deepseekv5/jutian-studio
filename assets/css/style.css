@@ -965,3 +965,76 @@ html[data-skin="paper"] .btn-primary { background: var(--accent); color: var(--a
   .scroll-progress, .skip-link, .hero-bg, .cta-bg { display: none !important; }
   .card, .tile, .stat { break-inside: avoid; }
 }
+
+/* ============================================================
+   性能优化
+   ============================================================ */
+.section, .quote, .cta { content-visibility: auto; contain-intrinsic-size: 0 800px; }
+.card, .tile, .stat { content-visibility: auto; contain-intrinsic-size: 0 320px; }
+.hero { content-visibility: visible; }
+
+/* 图片懒加载友好 */
+img[loading="lazy"] { content-visibility: auto; }
+
+/* 减少重排 */
+.stat-num, .brand-title, .display-title { contain: layout style; }
+
+/* ============================================================
+   3D 交互 + 加载动画
+   ============================================================ */
+
+/* --- 卡片 3D 倾斜 --- */
+.card {
+  transform-style: preserve-3d;
+  transform: perspective(1000px) rotateX(0) rotateY(0);
+  transition: transform .6s var(--ease-spring), box-shadow .6s var(--ease), background .45s, border-color .45s;
+}
+.card:hover {
+  transform: perspective(1000px) rotateX(-2deg) rotateY(2deg) translateY(-8px) scale(1.012);
+}
+.tile:hover {
+  transform: perspective(1000px) rotateX(-1.5deg) rotateY(1.5deg) translateY(-5px);
+}
+.tile {
+  transform-style: preserve-3d;
+  transition: transform .55s var(--ease-spring), background .4s, border-color .4s, box-shadow .55s;
+}
+
+/* --- 页面加载动画 --- */
+body { animation: pageIn .7s var(--ease-spring); }
+@keyframes pageIn {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* --- Hero 标题逐词入场 --- */
+h1 .word {
+  display: inline-block;
+  opacity: 0; transform: translateY(22px) rotateX(-40deg);
+  transition: opacity .8s var(--ease-spring), transform .8s var(--ease-spring);
+  transform-origin: 50% 100%;
+}
+h1 .word.in { opacity: 1; transform: none; }
+
+/* --- 数字发光脉冲 --- */
+.stat-num {
+  position: relative;
+}
+.stat-num::after {
+  content: ""; position: absolute; inset: -6px -10px;
+  background: radial-gradient(ellipse, color-mix(in srgb, var(--accent) 14%, transparent), transparent 70%);
+  border-radius: 50%; z-index: -1; opacity: 0;
+  transition: opacity .5s var(--ease);
+}
+.stat:hover .stat-num::after { opacity: 1; }
+
+/* --- 按钮光泽 --- */
+.btn-primary {
+  position: relative; overflow: hidden;
+}
+.btn-primary::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(105deg, transparent 32%, rgba(255,255,255,.22) 48%, transparent 62%);
+  transform: translateX(-130%); transition: transform .9s var(--ease-spring);
+}
+.btn-primary:hover::after { transform: translateX(130%); }
