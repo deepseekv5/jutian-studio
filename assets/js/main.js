@@ -187,7 +187,7 @@
         function step(ts) {
           if (!t0) t0 = ts;
           var p = Math.min((ts - t0) / dur, 1);
-          var eased = 1 - Math.pow(1 - p, 3);
+          var eased = p === 1 ? 1 : 1 - Math.pow(2, -10 * p);
           el.textContent = Math.round(target * eased) + suffix;
           if (p < 1) requestAnimationFrame(step);
         }
