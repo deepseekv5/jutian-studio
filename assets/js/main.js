@@ -125,6 +125,16 @@
     reveals.forEach(function (el) { el.classList.add('in'); });
   }
 
+  /* ---------- 滚动进度条 ---------- */
+  var prog = document.getElementById('scrollProgress');
+  function onProgress() {
+    if (!prog) return;
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    prog.style.transform = 'scaleX(' + (h > 0 ? window.scrollY / h : 0) + ')';
+  }
+  window.addEventListener('scroll', onProgress, { passive: true });
+  onProgress();
+
   /* ---------- 导航高亮 ---------- */
   var links = [].slice.call(document.querySelectorAll('.nav-links a[href^="#"]'));
   function onScroll() {

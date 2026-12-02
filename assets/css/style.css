@@ -727,3 +727,184 @@ html[data-skin="paper"] .hero-bg::before { opacity: .18; filter: blur(80px) satu
   .nav, .menu-btn, .mode-select, .hero-bg { display: none !important; }
   body { background: #fff; color: #000; }
 }
+
+/* ============================================================
+   Apple 级细节精修
+   ============================================================ */
+
+/* --- 滚动进度条 --- */
+.scroll-progress {
+  position: fixed; top: 0; left: 0; height: 2px; width: 100%;
+  transform-origin: left; transform: scaleX(0);
+  background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent-3));
+  box-shadow: 0 0 12px color-mix(in srgb, var(--accent) 55%, transparent);
+  z-index: 110; pointer-events: none;
+}
+
+/* --- 数字滚动动画 --- */
+.stat-num {
+  background: linear-gradient(180deg, var(--fg) 55%, color-mix(in srgb, var(--fg) 55%, var(--muted)));
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+}
+.stat:hover .stat-num { transform: translateY(-2px); }
+.stat-num { transition: transform .5s var(--ease-spring); }
+
+/* --- 卡片缩略图更精致 --- */
+.card-thumb {
+  position: relative; overflow: hidden;
+}
+.card-thumb::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(165deg, rgba(255,255,255,.14) 0%, transparent 42%, rgba(0,0,0,.12) 100%);
+  pointer-events: none;
+}
+.card-thumb .glyph {
+  position: relative; z-index: 1;
+  transition: transform .6s var(--ease-spring);
+}
+.card:hover .card-thumb .glyph { transform: scale(1.12) translateY(-4px); }
+
+/* --- 卡片 hover 内部光扫 --- */
+.card::after {
+  content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background: linear-gradient(105deg, transparent 32%, rgba(255,255,255,.09) 48%, transparent 62%);
+  transform: translateX(-130%); transition: transform 1s var(--ease-spring);
+}
+.card:hover::after { transform: translateX(130%); }
+
+/* --- 按钮按下效果 --- */
+.btn:active { transform: scale(.96); }
+.nav-btn:active { transform: scale(.94); }
+
+/* --- 导航链接下划线动效 --- */
+.nav-links a { position: relative; }
+.nav-links a::after {
+  content: ""; position: absolute; left: 14px; right: 14px; bottom: 4px;
+  height: 1.5px; background: var(--fg); border-radius: 2px;
+  transform: scaleX(0); transform-origin: center;
+  transition: transform .4s var(--ease-spring);
+}
+.nav-links a:hover::after, .nav-links a.cur::after { transform: scaleX(1); }
+
+/* --- Hero 星云更丰富 --- */
+.hero-bg::before {
+  background:
+    radial-gradient(ellipse 48% 58% at 18% 28%, rgba(120, 80, 220, .58), transparent 68%),
+    radial-gradient(ellipse 52% 52% at 82% 20%, rgba(30, 120, 235, .52), transparent 70%),
+    radial-gradient(ellipse 58% 48% at 52% 85%, rgba(235, 60, 120, .45), transparent 70%),
+    radial-gradient(ellipse 42% 42% at 28% 78%, rgba(255, 140, 60, .36), transparent 72%),
+    radial-gradient(ellipse 62% 42% at 50% 48%, rgba(40, 160, 255, .22), transparent 75%),
+    radial-gradient(ellipse 30% 30% at 70% 65%, rgba(180, 100, 255, .28), transparent 72%);
+}
+
+/* --- 引言渐变更丰富 --- */
+.quote blockquote .grad {
+  background: linear-gradient(105deg, var(--accent) 0%, var(--accent-2) 50%, var(--accent-3) 100%);
+  background-size: 180% 100%;
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  animation: shimmer 11s var(--ease) infinite alternate;
+}
+
+/* --- 清单行 hover 微动 --- */
+.list li:hover .n { transform: translateX(3px); }
+.list .n { transition: transform .4s var(--ease-spring); display: inline-block; }
+
+/* --- FAQ 答案展开动画 --- */
+.faq details[open] .a {
+  animation: fadeIn .45s var(--ease-spring);
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* --- CTA 光晕呼吸 --- */
+.cta-bg {
+  animation: glow 9s var(--ease) infinite alternate;
+}
+@keyframes glow {
+  0% { opacity: .82; transform: scale(1); }
+  100% { opacity: 1; transform: scale(1.08); }
+}
+
+/* --- 页脚品牌渐变 --- */
+.foot-brand b {
+  background: linear-gradient(135deg, var(--fg) 50%, color-mix(in srgb, var(--accent) 60%, var(--fg)));
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+}
+
+/* --- 选中与焦点更 Apple --- */
+::selection { background: color-mix(in srgb, var(--accent) 75%, #fff); color: var(--acc-ink); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
+
+/* --- 平滑滚动到锚点 --- */
+html { scroll-behavior: smooth; }
+
+/* ============================================================
+   最终细节 · Hero 视差 / 卡片立体 / 数字发光
+   ============================================================ */
+
+/* --- Hero 标题视差（鼠标） --- */
+.hero-content { will-change: transform; }
+
+/* --- 数字立体感 --- */
+.stat-num {
+  filter: drop-shadow(0 4px 16px color-mix(in srgb, var(--accent) 18%, transparent));
+}
+
+/* --- 卡片立体阴影 --- */
+.card { box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(0,0,0,.06); }
+.card:hover {
+  box-shadow: 0 4px 12px rgba(0,0,0,.08), 0 24px 56px rgba(0,0,0,.16);
+}
+
+/* --- Tile 立体 --- */
+.tile { box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 6px 20px rgba(0,0,0,.05); }
+.tile:hover { box-shadow: 0 4px 12px rgba(0,0,0,.08), 0 20px 48px rgba(0,0,0,.14); }
+
+/* --- 引言两侧渐变光 --- */
+.quote::before, .quote::after {
+  content: ""; position: absolute; width: 340px; height: 340px;
+  border-radius: 50%; pointer-events: none; z-index: -1; filter: blur(70px);
+}
+.quote::before { left: 4%; top: 18%; background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.quote::after { right: 4%; bottom: 18%; background: color-mix(in srgb, var(--accent-2) 12%, transparent); }
+.quote { position: relative; overflow: hidden; }
+
+/* --- 导航底部微光 --- */
+.nav { box-shadow: 0 1px 0 var(--line), 0 8px 24px rgba(0,0,0,.06); }
+
+/* --- Hero 按钮组更醒目 --- */
+.hero-actions .btn { min-width: 148px; }
+
+/* --- 小说页按钮统一 --- */
+html[data-skin="paper"] .btn-primary { background: var(--accent); color: var(--acc-ink); }
+
+/* --- 数字单位更精致 --- */
+.stat-num small {
+  font-family: var(--sans); font-size: .34em; font-weight: 500;
+  letter-spacing: -.01em; -webkit-text-fill-color: var(--muted); margin-left: 3px;
+}
+
+/* --- 卡片编号徽章更精致 --- */
+.card-badge {
+  letter-spacing: .02em;
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+/* --- FAQ 图标更细腻 --- */
+.faq summary::before {
+  font-family: var(--sans); font-size: 24px; font-weight: 200;
+  width: 24px; height: 24px; display: grid; place-items: center;
+  border: 1.5px solid var(--accent); border-radius: 50%;
+  line-height: 1; transition: transform .45s var(--ease-spring), background .3s;
+}
+.faq summary::before { font-size: 18px; }
+.faq details[open] summary::before {
+  background: var(--accent); color: var(--acc-ink);
+  transform: rotate(180deg);
+}
+
+/* --- 页脚底部更精致 --- */
+.foot-note { border-top-color: var(--line-2); }
+.foot-note span:last-child { font-family: var(--mono); font-size: 10.5px; letter-spacing: .06em; }
