@@ -1565,3 +1565,63 @@ html[data-skin="paper"] .prose p:first-of-type::first-letter {
   .btn-primary { background: var(--accent); color: var(--acc-ink); border: 2px solid var(--acc-ink); }
   .card, .tile, .stat { border-width: 2px; }
 }
+
+/* ============================================================
+   Hero 视差 + 数字滚动优化
+   ============================================================ */
+
+/* --- Hero 视差更明显 --- */
+.hero-bg {
+  transform: translate3d(0, var(--parallax-y, 0px), 0) scale(1.08);
+  transition: transform .28s var(--ease-out);
+}
+.hero-content {
+  transform: translate3d(0, calc(var(--parallax-y, 0px) * -.12), 0);
+  transition: transform .28s var(--ease-out);
+}
+
+/* --- 数字滚动更流畅 --- */
+.stat-num {
+  transition: transform .6s var(--ease-spring), filter .5s var(--ease);
+  will-change: transform;
+}
+.stat:hover .stat-num {
+  transform: translateY(-4px) scale(1.03);
+  filter: drop-shadow(0 8px 22px color-mix(in srgb, var(--accent) 28%, transparent));
+}
+
+/* --- 数据栏卡片 hover 更明显 --- */
+.stat:hover {
+  transform: translateY(-8px) scale(1.025);
+  box-shadow:
+    0 6px 18px rgba(0,0,0,.08),
+    0 28px 60px rgba(0,0,0,.18),
+    0 0 0 1px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+/* --- 卡片 hover 3D 更明显 --- */
+.card:hover {
+  transform: perspective(1200px) rotateX(-3deg) rotateY(3deg) translateY(-10px) scale(1.015);
+  box-shadow:
+    0 8px 20px rgba(0,0,0,.1),
+    0 32px 68px rgba(0,0,0,.22),
+    0 0 0 1px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+/* --- 引言入场动画 --- */
+.quote blockquote {
+  opacity: 0; transform: translateY(28px) scale(.97);
+  transition: opacity .95s var(--ease-spring), transform .95s var(--ease-spring);
+}
+.quote.in blockquote, .js-ready .quote.in blockquote {
+  opacity: 1; transform: none;
+}
+
+/* --- CTA 入场动画 --- */
+.cta-in {
+  opacity: 0; transform: translateY(28px);
+  transition: opacity .95s var(--ease-spring), transform .95s var(--ease-spring);
+}
+.cta.in .cta-in, .js-ready .cta.in .cta-in {
+  opacity: 1; transform: none;
+}
