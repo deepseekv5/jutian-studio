@@ -2070,3 +2070,49 @@ h1 .grad {
 
 /* --- 卡片 thumb 徽标：去发光 --- */
 .card-thumb .glyph { text-shadow: none; }
+
+/* ============================================================
+   静态微光 · 去掉漂移动画
+   ============================================================ */
+
+/* --- Hero 背景：静态单色微光 --- */
+.hero-bg::before {
+  animation: none;
+  filter: blur(100px) saturate(40%);
+  opacity: .7;
+}
+.hero-bg::after {
+  background: linear-gradient(180deg, transparent 50%, var(--bg) 100%);
+}
+
+/* --- Hero 中心光晕：静态 --- */
+.hero-content::before, .hero-content::after {
+  animation: none;
+  filter: blur(80px);
+  opacity: .5;
+}
+
+/* --- CTA 光晕：静态 --- */
+.cta-bg {
+  animation: none;
+  filter: blur(80px);
+  opacity: .6;
+}
+
+/* --- 引言光晕：静态 --- */
+.quote::before, .quote::after {
+  animation: none;
+  filter: blur(100px);
+  opacity: .5;
+}
+
+/* --- 数据栏：无发光 --- */
+.stat-num {
+  filter: none;
+  animation: none;
+}
+
+/* --- 按钮：无光扫 --- */
+.btn-primary::after, .hero-actions .btn::after, .card::after {
+  display: none;
+}
