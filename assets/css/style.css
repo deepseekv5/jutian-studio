@@ -1960,3 +1960,113 @@ body::before {
 .code {
   text-shadow: 0 4px 28px color-mix(in srgb, var(--accent) 35%, transparent);
 }
+
+/* ============================================================
+   克制美学 · 去掉 AI 味的彩虹渐变
+   ============================================================ */
+
+/* --- Hero 背景：纯黑 + 极轻微单色光晕 --- */
+.hero-bg::before {
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 0%, color-mix(in srgb, var(--accent) 8%, transparent), transparent 72%),
+    radial-gradient(ellipse 45% 45% at 50% 100%, color-mix(in srgb, var(--accent) 5%, transparent), transparent 72%);
+  filter: blur(80px) saturate(60%);
+  animation: none;
+}
+.hero-bg::after {
+  background: linear-gradient(180deg, transparent 55%, var(--bg) 100%);
+}
+
+/* --- 标题渐变改成单色 --- */
+h1 .grad {
+  background: linear-gradient(180deg, var(--fg) 50%, color-mix(in srgb, var(--fg) 65%, var(--muted)));
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  animation: none;
+}
+h1 .grad em, .display-title em {
+  font-style: normal; color: var(--accent); -webkit-text-fill-color: var(--accent);
+  background: none;
+}
+.section h2 .grad, .cta h2 .grad, .quote blockquote .grad {
+  background: none;
+  -webkit-text-fill-color: var(--accent);
+  animation: none;
+}
+
+/* --- CTA 背景：单色微光 --- */
+.cta-bg {
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 115%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 72%);
+  filter: blur(60px);
+  animation: none;
+}
+
+/* --- 引言两侧光晕：单色 --- */
+.quote::before, .quote::after {
+  background: color-mix(in srgb, var(--accent) 6%, transparent);
+  filter: blur(80px);
+}
+
+/* --- 卡片缩略图：单色渐变 --- */
+.card-thumb {
+  background: linear-gradient(165deg, color-mix(in srgb, var(--accent) 12%, var(--bg-2)), var(--bg-2));
+}
+.card-thumb::before {
+  background: none;
+  border: 1px solid color-mix(in srgb, var(--accent) 14%, transparent);
+  inset: 16px;
+}
+.card-thumb .glyph {
+  color: color-mix(in srgb, var(--accent) 75%, var(--fg));
+  text-shadow: none;
+  border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
+}
+
+/* --- 数据栏：去渐变，纯色数字 --- */
+.stat-num {
+  background: none;
+  -webkit-text-fill-color: var(--fg);
+  filter: none;
+  animation: none;
+}
+.stat-num::before { display: none; }
+.stat-num::after { display: none; }
+
+/* --- Hero 中心光晕：单色 --- */
+.hero-content::before, .hero-content::after {
+  background: radial-gradient(ellipse, color-mix(in srgb, var(--accent) 7%, transparent), transparent 72%);
+  filter: blur(60px);
+  animation: none;
+}
+
+/* --- 页脚：去渐变 --- */
+.foot {
+  background: var(--bg-2);
+}
+.foot-brand b {
+  background: none;
+  -webkit-text-fill-color: var(--fg);
+}
+
+/* --- 章节标题下划线：单色 --- */
+.section h2::after {
+  background: var(--accent);
+  box-shadow: none;
+  width: 48px;
+}
+
+/* --- Hero 标题：去 shimmer --- */
+h1 .grad {
+  animation: none;
+}
+
+/* --- 按钮：去光扫 --- */
+.btn-primary::after, .hero-actions .btn::after {
+  display: none;
+}
+
+/* --- 卡片 hover：去光扫 --- */
+.card::after { display: none; }
+
+/* --- 卡片 thumb 徽标：去发光 --- */
+.card-thumb .glyph { text-shadow: none; }
